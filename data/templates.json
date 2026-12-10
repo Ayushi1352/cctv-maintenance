@@ -122,8 +122,8 @@
           "url": "/faq"
         },
         {
-          "id": "preventive-maintenance",
-          "label": "Preventive Maintenance",
+          "id": "cabling-repair",
+          "label": "Cabling Repair",
           "url": "/services/service-details"
         },
         {
@@ -184,7 +184,7 @@
           "id": "services",
           "title": "Services",
           "linkIds": [
-            "preventive-maintenance",
+            "cabling-repair",
             "camera-repair",
             "dvr-nvr-servicing",
             "storage-upgrade",
