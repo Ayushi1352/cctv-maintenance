@@ -91,7 +91,7 @@ export const Header = ({ data, company }: Props) => {
         }`}
       >
         <Link href={data.logoUrl} onClick={close} aria-label={data.homeLabel} className="shrink-0 transition-opacity duration-300 hover:opacity-85">
-          <Logo company={company} className="text-[0.88rem] lg:text-[1.4rem]" />
+          <Logo company={company} className="text-[1.25rem] lg:text-[2.1rem]" />
         </Link>
 
         <nav aria-label={data.mainNavLabel} className="mx-auto hidden lg:block">
@@ -152,7 +152,7 @@ export const Header = ({ data, company }: Props) => {
         }`}
       >
         <div className="flex h-[4.5rem] shrink-0 items-center justify-between gap-3 border-b border-[var(--color-ink-line)] px-5">
-          <Logo company={company} className="min-w-0 text-[0.8rem]" />
+          <Logo company={company} className="min-w-0 text-[1.15rem]" />
           <button
             type="button"
             onClick={close}

@@ -29,9 +29,9 @@ export const Footer = ({ data, company, links }: Props) => {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.8fr_1.2fr] lg:gap-[4.4rem] lg:py-[5rem]">
           <div className="col-span-2 min-w-0 max-sm:order-1 sm:col-span-3 lg:col-span-1">
             <Link href="/" aria-label={company.logoAlt} className="inline-block">
-              <Logo company={company} className="text-[0.95rem] lg:text-[1.5rem]" />
+              <Logo company={company} className="text-[1.25rem] lg:text-[2.1rem]" />
             </Link>
-            <p className="mt-5 max-w-[28rem] font-sans text-[0.95rem] leading-[1.75] lg:mt-[2.4rem] lg:max-w-[38rem] lg:text-[1.2rem] lg:leading-[2.1rem]">{data.description}</p>
+            <p className="mt-[0.47rem] max-w-[28rem] font-sans text-[0.95rem] leading-[1.75] lg:mt-[0.84rem] lg:max-w-[38rem] lg:text-[1.2rem] lg:leading-[2.1rem]">{data.description}</p>
             <ul aria-label={data.socialLabel} className="mt-6 flex flex-wrap gap-2.5 lg:mt-[2.8rem] lg:gap-[1rem]">
               {data.socialLinks.map((link) => (
                 <li key={link.id}>

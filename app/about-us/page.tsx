@@ -23,7 +23,7 @@ export default function AboutPage() {
       <Breadcrumb data={commonData.aboutBreadcrumb} globalUI={commonData.globalUI} />
       <AboutUs data={sectionData.AboutUs?.variants?.CctvAboutUs1} showButton={false} />
       <Stats data={sectionData.Stats?.variants?.CctvStats1} />
-      <Features data={sectionData.Features?.variants?.CctvFeatures1} tone="tint" columns={4} />
+      <Features data={sectionData.Features?.variants?.CctvFeatures1} tone="tint" />
       <Certifications data={sectionData.Certifications?.variants?.CctvCertifications1} />
       <Timeline data={sectionData.Timeline?.variants?.CctvTimeline1} tone="tint" />
       <Team data={sectionData.Team?.variants?.CctvTeam1} limit={4} />

@@ -84,12 +84,6 @@ export interface SocialLink {
   url: string;
 }
 
-export interface PhoneData {
-  label: string;
-  text: string;
-  url: string;
-}
-
 export interface HelpCardData {
   icon: string;
   title: string;
@@ -397,7 +391,6 @@ export interface CtaData extends HeadingData {
 
 export interface FeaturesData extends HeadingData {
   items: IconCardItem[];
-  note?: string;
 }
 
 export interface TimelineData extends HeadingData {
@@ -447,18 +440,6 @@ export interface RelatedServicesData extends HeadingData {
   serviceIds: string[];
 }
 
-export interface ChecklistGroup {
-  id: string;
-  icon: string;
-  title: string;
-  items: string[];
-}
-
-export interface ChecklistData extends HeadingData {
-  checksLabel: string;
-  groups: ChecklistGroup[];
-}
-
 export interface BeforeAfterData extends HeadingData {
   beforeImage: string;
   beforeImageAlt: string;
@@ -468,33 +449,6 @@ export interface BeforeAfterData extends HeadingData {
   afterLabel: string;
   handleLabel: string;
   stats: IconStatItem[];
-}
-
-export interface VisitStepsData extends HeadingData {
-  image: string;
-  imageAlt: string;
-  items: { id: string; time: string; icon: string; title: string; text: string }[];
-}
-
-export interface IndustryItem {
-  id: string;
-  icon: string;
-  label: string;
-  title: string;
-  text: string;
-  image: string;
-  imageAlt: string;
-  challenges: string[];
-  solutions: string[];
-  stat: { value: string; label: string };
-}
-
-export interface IndustriesData extends HeadingData {
-  challengesTitle: string;
-  solutionsTitle: string;
-  buttonText: string;
-  buttonUrl: string;
-  items: IndustryItem[];
 }
 
 export interface ProjectDetailData extends HeadingData {
@@ -555,43 +509,6 @@ export interface ContactData extends HeadingData {
   map: MapData;
 }
 
-export interface OpeningItem {
-  id: string;
-  title: string;
-  text: string;
-  facts: { id: string; icon: string; text: string }[];
-  duties: string[];
-  needs: string[];
-}
-
-export interface OpeningsData extends HeadingData {
-  countLabel: string;
-  dutiesTitle: string;
-  needsTitle: string;
-  buttonText: string;
-  buttonUrl: string;
-  items: OpeningItem[];
-}
-
-export interface CareerFormData extends HeadingData, FormMessages {
-  id: string;
-  image: string;
-  imageAlt: string;
-  steps: OptionItem[];
-  form: { title: string };
-  fields: {
-    name: FieldData;
-    email: FieldData;
-    phone: FieldData;
-    role: FieldData;
-    experience: FieldData;
-    link: FieldData;
-    message: FieldData;
-  };
-  roleOptions: string[];
-  experienceOptions: string[];
-}
-
 export interface NewsletterData extends HeadingData {
   emailLabel: string;
   placeholder: string;
@@ -613,49 +530,6 @@ export interface QuoteData extends HeadingData, FormMessages {
   fields: { name: FieldData; phone: FieldData; email: FieldData; property: FieldData; service: FieldData; cameras: FieldData };
   propertyOptions: string[];
   serviceOptions: string[];
-}
-
-export interface EmergencyData extends HeadingData {
-  call: PhoneData;
-  whatsapp: ButtonData;
-  times: { title: string; items: StatItem[] };
-  image: string;
-  imageAlt: string;
-  badge: { value: string; label: string };
-}
-
-export interface AuditData extends HeadingData {
-  points: string[];
-  buttonText: string;
-  buttonUrl: string;
-  report: {
-    image: string;
-    imageAlt: string;
-    label: string;
-    title: string;
-    site: string;
-    scoreLabel: string;
-    items: { id: string; icon: string; label: string; score: number }[];
-    legend: string[];
-  };
-}
-
-export interface BrandsData extends HeadingData {
-  inStockLabel: string;
-  onOrderLabel: string;
-  note: string;
-  items: { id: string; name: string; products: string[]; inStock: boolean }[];
-}
-
-export interface MonitoringData extends HeadingData {
-  points: string[];
-  buttonText: string;
-  buttonUrl: string;
-  onlineLabel: string;
-  offlineLabel: string;
-  feeds: { id: string; name: string; image: string; imageAlt: string; online: boolean }[];
-  alertsTitle: string;
-  alerts: { id: string; icon: string; text: string; time: string }[];
 }
 
 export interface AreasData extends HeadingData {
@@ -738,22 +612,15 @@ export interface CommonData {
   servicesBreadcrumb?: BreadcrumbData;
   serviceDetailBreadcrumb?: BreadcrumbData;
   plansBreadcrumb?: BreadcrumbData;
-  howItWorksBreadcrumb?: BreadcrumbData;
-  industriesBreadcrumb?: BreadcrumbData;
   projectsBreadcrumb?: BreadcrumbData;
   projectDetailBreadcrumb?: BreadcrumbData;
   galleryBreadcrumb?: BreadcrumbData;
   teamBreadcrumb?: BreadcrumbData;
-  careersBreadcrumb?: BreadcrumbData;
   testimonialsBreadcrumb?: BreadcrumbData;
   faqBreadcrumb?: BreadcrumbData;
   blogBreadcrumb?: BreadcrumbData;
   blogDetailBreadcrumb?: BreadcrumbData;
   contactBreadcrumb?: BreadcrumbData;
-  emergencyBreadcrumb?: BreadcrumbData;
-  auditBreadcrumb?: BreadcrumbData;
-  brandsBreadcrumb?: BreadcrumbData;
-  monitoringBreadcrumb?: BreadcrumbData;
   areasBreadcrumb?: BreadcrumbData;
   quoteBreadcrumb?: BreadcrumbData;
   supportBreadcrumb?: BreadcrumbData;
@@ -783,24 +650,15 @@ export interface CctvSections {
   Certifications?: Variants<CertificationsData>;
   Team?: Variants<TeamData>;
   ServiceOverview?: Variants<ServiceOverviewData>;
-  Checklist?: Variants<ChecklistData>;
   BeforeAfter?: Variants<BeforeAfterData>;
   RelatedServices?: Variants<RelatedServicesData>;
-  VisitSteps?: Variants<VisitStepsData>;
-  Industries?: Variants<IndustriesData>;
   ProjectDetail?: Variants<ProjectDetailData>;
   Gallery?: Variants<GalleryData>;
   Reviews?: Variants<ReviewsData>;
   EnquiryForm?: Variants<EnquiryFormData>;
   Contact?: Variants<ContactData>;
-  Openings?: Variants<OpeningsData>;
-  CareerForm?: Variants<CareerFormData>;
   Newsletter?: Variants<NewsletterData>;
   Quote?: Variants<QuoteData>;
-  Emergency?: Variants<EmergencyData>;
-  Audit?: Variants<AuditData>;
-  Brands?: Variants<BrandsData>;
-  Monitoring?: Variants<MonitoringData>;
   Areas?: Variants<AreasData>;
   SupportChannels?: Variants<SupportChannelsData>;
   Warranty?: Variants<WarrantyData>;

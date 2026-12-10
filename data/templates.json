@@ -298,7 +298,7 @@
       "title": "AMC Plans",
       "seo": {
         "title": "CCTV AMC Plans & Pricing",
-        "description": "Simple monthly and yearly CCTV maintenance plans with visits, repairs and reports included."
+        "description": "Simple monthly and yearly CCTV AMC plans with visits, repairs and reports included."
       },
       "paths": [
         {
@@ -309,42 +309,6 @@
         {
           "id": "current",
           "label": "AMC Plans"
-        }
-      ]
-    },
-    "howItWorksBreadcrumb": {
-      "title": "How It Works",
-      "seo": {
-        "title": "How It Works",
-        "description": "From first call to a signed health report: how Sentrova looks after your camera system."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "How It Works"
-        }
-      ]
-    },
-    "industriesBreadcrumb": {
-      "title": "Industries",
-      "seo": {
-        "title": "Industries We Serve",
-        "description": "CCTV maintenance for homes, societies, offices, retail, hospitals, schools and industrial sites."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Industries"
         }
       ]
     },
@@ -422,24 +386,6 @@
         {
           "id": "current",
           "label": "Our Team"
-        }
-      ]
-    },
-    "careersBreadcrumb": {
-      "title": "Careers",
-      "seo": {
-        "title": "Careers",
-        "description": "Join Sentrova's field and monitoring teams and build a career in security technology."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Careers"
         }
       ]
     },
@@ -535,78 +481,6 @@
         {
           "id": "current",
           "label": "Contact Us"
-        }
-      ]
-    },
-    "emergencyBreadcrumb": {
-      "title": "Emergency Repair",
-      "seo": {
-        "title": "24/7 Emergency CCTV Repair",
-        "description": "A technician on site within 4 hours, 24/7, for dead cameras, failed recorders and urgent footage."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Emergency Repair"
-        }
-      ]
-    },
-    "auditBreadcrumb": {
-      "title": "Security Audit",
-      "seo": {
-        "title": "CCTV Security Audit",
-        "description": "A scored audit of your cameras, coverage, recording, network and cyber security."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Security Audit"
-        }
-      ]
-    },
-    "brandsBreadcrumb": {
-      "title": "Brands We Service",
-      "seo": {
-        "title": "Brands We Service",
-        "description": "We service Hikvision, Dahua, CP Plus, Axis, Bosch, Hanwha, Honeywell and more."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Brands We Service"
-        }
-      ]
-    },
-    "monitoringBreadcrumb": {
-      "title": "Remote Monitoring",
-      "seo": {
-        "title": "Remote CCTV Health Monitoring",
-        "description": "24/7 monitoring of camera and recorder health with instant alerts and dispatch."
-      },
-      "paths": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "/"
-        },
-        {
-          "id": "current",
-          "label": "Remote Monitoring"
         }
       ]
     },
@@ -786,7 +660,7 @@
                 {
                   "id": "plans",
                   "label": "AMC Plans",
-                  "url": "/maintenance-plans"
+                  "url": "/amc-plans"
                 },
                 {
                   "id": "projects",
@@ -2000,7 +1874,7 @@
               },
               "secondaryButton": {
                 "text": "View AMC Plans",
-                "url": "/maintenance-plans"
+                "url": "/amc-plans"
               },
               "phone": {
                 "icon": "PiPhoneCall",
@@ -2042,102 +1916,6 @@
                   "icon": "PiFileText",
                   "title": "Clear Reporting",
                   "text": "Plain-language reports with photos, so you always know your system's health."
-                }
-              ]
-            },
-            "CctvFeatures3": {
-              "label": "Why Work With Us",
-              "title": "A team that",
-              "titleHighlight": "looks after its people",
-              "text": "Good technicians stay with us. Here is why.",
-              "items": [
-                {
-                  "id": "training",
-                  "icon": "PiGraduationCap",
-                  "title": "Paid Training",
-                  "text": "OEM certification courses and on-the-job training, paid for by us."
-                },
-                {
-                  "id": "growth",
-                  "icon": "PiTrendUp",
-                  "title": "Clear Growth Path",
-                  "text": "From technician to lead engineer with clear skills for each step."
-                },
-                {
-                  "id": "insurance",
-                  "icon": "PiFirstAidKit",
-                  "title": "Health Insurance",
-                  "text": "Medical cover for you and your family from your first month."
-                },
-                {
-                  "id": "kit",
-                  "icon": "PiToolbox",
-                  "title": "Full Tool Kit",
-                  "text": "Company van, testers, safety gear and a phone for field work."
-                }
-              ]
-            },
-            "CctvFeatures4": {
-              "label": "Included in Every Visit",
-              "title": "What our monitoring",
-              "titleHighlight": "watches for you",
-              "text": "Our centre checks the health of your system around the clock and acts on what it finds.",
-              "items": [
-                {
-                  "id": "offline",
-                  "icon": "PiWifiSlash",
-                  "title": "Offline Cameras",
-                  "text": "An alert the moment a camera stops sending video, with a call to you."
-                },
-                {
-                  "id": "recording",
-                  "icon": "PiRecord",
-                  "title": "Recording Failures",
-                  "text": "Daily checks that every recorder is writing footage on schedule."
-                },
-                {
-                  "id": "disk",
-                  "icon": "PiHardDrives",
-                  "title": "Disk Health",
-                  "text": "Early warnings on failing drives, so footage is never lost."
-                },
-                {
-                  "id": "tamper",
-                  "icon": "PiHandPalm",
-                  "title": "Tampering & Blocking",
-                  "text": "Alerts when a camera is moved, covered or sprayed."
-                }
-              ]
-            },
-            "CctvFeatures5": {
-              "label": "What We Fix Fast",
-              "title": "Emergencies we",
-              "titleHighlight": "handle every day",
-              "text": "If any of these happen, call us. Our vans carry the spares to fix most of them on the first visit.",
-              "items": [
-                {
-                  "id": "dead",
-                  "icon": "PiVideoCameraSlash",
-                  "title": "Cameras Gone Dark",
-                  "text": "One camera or a whole floor showing no video or a black screen."
-                },
-                {
-                  "id": "recording",
-                  "icon": "PiRecord",
-                  "title": "Recorder Not Recording",
-                  "text": "A DVR or NVR that stopped saving footage, beeping or rebooting."
-                },
-                {
-                  "id": "power",
-                  "icon": "PiLightning",
-                  "title": "Power & Surge Damage",
-                  "text": "Burnt adapters, failed PoE switches and damage after storms."
-                },
-                {
-                  "id": "footage",
-                  "icon": "PiFilmStrip",
-                  "title": "Urgent Footage Retrieval",
-                  "text": "Finding and exporting the clips you need for police or insurance."
                 }
               ]
             }
@@ -2453,67 +2231,6 @@
             }
           }
         },
-        "Checklist": {
-          "variants": {
-            "CctvChecklist1": {
-              "label": "Our Checklist",
-              "title": "What we check on",
-              "titleHighlight": "every visit",
-              "text": "A written checklist for every part of your system, signed off by the engineer.",
-              "checksLabel": "checks",
-              "groups": [
-                {
-                  "id": "cameras",
-                  "icon": "PiSecurityCamera",
-                  "title": "Cameras",
-                  "items": [
-                    "Lens and dome cleaned",
-                    "Focus and angle checked",
-                    "IR night vision tested",
-                    "Housing and seals inspected",
-                    "Mount and bracket tightened"
-                  ]
-                },
-                {
-                  "id": "recorders",
-                  "icon": "PiHardDrives",
-                  "title": "Recorders",
-                  "items": [
-                    "Disk health (SMART) read",
-                    "Recording schedule verified",
-                    "Retention days confirmed",
-                    "Time and date synced",
-                    "Firmware updated"
-                  ]
-                },
-                {
-                  "id": "network",
-                  "icon": "PiNetwork",
-                  "title": "Network & Power",
-                  "items": [
-                    "PoE budget checked",
-                    "Switch ports and uplinks tested",
-                    "IP conflicts cleared",
-                    "UPS and adapters tested",
-                    "Earthing checked"
-                  ]
-                },
-                {
-                  "id": "security",
-                  "icon": "PiLockKey",
-                  "title": "Cyber Security",
-                  "items": [
-                    "Default passwords removed",
-                    "User accounts reviewed",
-                    "Unused ports closed",
-                    "Remote access secured",
-                    "Backups confirmed"
-                  ]
-                }
-              ]
-            }
-          }
-        },
         "BeforeAfter": {
           "variants": {
             "CctvBeforeAfter1": {
@@ -2562,202 +2279,6 @@
                 "dvr-nvr-servicing",
                 "lens-cleaning",
                 "network-poe"
-              ]
-            }
-          }
-        },
-        "VisitSteps": {
-          "variants": {
-            "CctvVisitSteps1": {
-              "label": "A Typical Visit",
-              "title": "What a service visit",
-              "titleHighlight": "looks like",
-              "text": "Here is how a visit to a 16-camera office goes, hour by hour.",
-              "image": "/images/common/visit-technician.webp",
-              "imageAlt": "A technician servicing a camera on a wall",
-              "items": [
-                {
-                  "id": "arrive",
-                  "time": "10:00",
-                  "icon": "PiCarProfile",
-                  "title": "Arrival & Check-In",
-                  "text": "The engineer arrives on time, meets your contact and notes any issues."
-                },
-                {
-                  "id": "cameras",
-                  "time": "10:15",
-                  "icon": "PiSecurityCamera",
-                  "title": "Cameras Serviced",
-                  "text": "Each camera is cleaned, refocused and tested by day and night."
-                },
-                {
-                  "id": "recorder",
-                  "time": "11:00",
-                  "icon": "PiHardDrives",
-                  "title": "Recorder Checked",
-                  "text": "Disks, schedules, retention and firmware are tested and updated."
-                },
-                {
-                  "id": "report",
-                  "time": "11:30",
-                  "icon": "PiFileText",
-                  "title": "Report & Sign-Off",
-                  "text": "You review the findings and get the photo report by email."
-                }
-              ]
-            }
-          }
-        },
-        "Industries": {
-          "variants": {
-            "CctvIndustries1": {
-              "label": "Industries We Serve",
-              "title": "Camera care built around",
-              "titleHighlight": "your kind of site",
-              "text": "Every sector has its own risks. Choose yours to see how we handle them.",
-              "challengesTitle": "Common Challenges",
-              "solutionsTitle": "How We Help",
-              "buttonText": "Get a Quote",
-              "buttonUrl": "/get-a-quote",
-              "items": [
-                {
-                  "id": "residential",
-                  "icon": "PiHouseLine",
-                  "label": "Homes & Societies",
-                  "title": "Safer homes and gated communities",
-                  "text": "From a single villa to a 40-tower society, we keep entrances, parking and perimeters watched day and night.",
-                  "image": "/images/industries/residential.webp",
-                  "imageAlt": "Homes & Societies security cameras",
-                  "challenges": [
-                    "Cameras offline for weeks unnoticed",
-                    "Poor night views at gates and parking",
-                    "No one in charge of the system"
-                  ],
-                  "solutions": [
-                    "Quarterly visits with society reports",
-                    "IR and lens care for clear nights",
-                    "One contact for residents and the committee"
-                  ],
-                  "stat": {
-                    "value": "640+",
-                    "label": "Homes and societies served"
-                  }
-                },
-                {
-                  "id": "commercial",
-                  "icon": "PiBuildings",
-                  "label": "Offices & Towers",
-                  "title": "Reliable coverage for busy workplaces",
-                  "text": "Large office systems need steady care across floors, lifts and car parks, without disturbing the people who work there.",
-                  "image": "/images/industries/commercial.webp",
-                  "imageAlt": "Offices & Towers security cameras",
-                  "challenges": [
-                    "Hundreds of cameras across many floors",
-                    "Recorders nearing the end of their life",
-                    "Strict IT and data rules"
-                  ],
-                  "solutions": [
-                    "Floor-by-floor visit plans out of hours",
-                    "Planned recorder and drive upgrades",
-                    "Hardened, IT-approved configurations"
-                  ],
-                  "stat": {
-                    "value": "180+",
-                    "label": "Office sites under AMC"
-                  }
-                },
-                {
-                  "id": "retail",
-                  "icon": "PiStorefront",
-                  "label": "Retail & Showrooms",
-                  "title": "Fewer losses, clearer evidence",
-                  "text": "Retailers need sharp views of tills, aisles and doors in every store, plus one view across the whole chain.",
-                  "image": "/images/industries/retail.webp",
-                  "imageAlt": "Retail & Showrooms security cameras",
-                  "challenges": [
-                    "Theft and disputes at the counter",
-                    "Many stores, many different systems",
-                    "No staff to check cameras daily"
-                  ],
-                  "solutions": [
-                    "Till and entrance views tuned for faces",
-                    "One AMC and report for every store",
-                    "Remote checks with alerts to managers"
-                  ],
-                  "stat": {
-                    "value": "420+",
-                    "label": "Stores looked after"
-                  }
-                },
-                {
-                  "id": "healthcare",
-                  "icon": "PiFirstAidKit",
-                  "label": "Hospitals & Clinics",
-                  "title": "Round-the-clock safety for patients",
-                  "text": "Hospitals never close, so their cameras cannot either. We work ward by ward around patient care.",
-                  "image": "/images/industries/healthcare.webp",
-                  "imageAlt": "Hospitals & Clinics security cameras",
-                  "challenges": [
-                    "24/7 operations with no downtime window",
-                    "Privacy rules around patient areas",
-                    "Large, mixed old and new systems"
-                  ],
-                  "solutions": [
-                    "Phased work with zero recording gaps",
-                    "Privacy masking set up correctly",
-                    "Planned analog to IP upgrades"
-                  ],
-                  "stat": {
-                    "value": "60+",
-                    "label": "Healthcare sites"
-                  }
-                },
-                {
-                  "id": "education",
-                  "icon": "PiGraduationCap",
-                  "label": "Schools & Campuses",
-                  "title": "Safer campuses for students",
-                  "text": "Schools and colleges need clear coverage of gates, corridors and grounds, and quick answers for parents.",
-                  "image": "/images/industries/education.webp",
-                  "imageAlt": "Schools & Campuses security cameras",
-                  "challenges": [
-                    "Large campuses with long cable runs",
-                    "Footage needed fast after incidents",
-                    "Small budgets for upkeep"
-                  ],
-                  "solutions": [
-                    "Cable and PoE checks across the campus",
-                    "Fast search and export training for staff",
-                    "Holiday-time visits to fit budgets"
-                  ],
-                  "stat": {
-                    "value": "90+",
-                    "label": "Campuses covered"
-                  }
-                },
-                {
-                  "id": "industrial",
-                  "icon": "PiFactory",
-                  "label": "Factories & Warehouses",
-                  "title": "Rugged cameras for tough sites",
-                  "text": "Dust, heat and vibration wear cameras out fast. Our teams know how to keep plants and warehouses covered.",
-                  "image": "/images/industries/industrial.webp",
-                  "imageAlt": "Factories & Warehouses security cameras",
-                  "challenges": [
-                    "Dust, heat and vibration damage",
-                    "Very large outdoor perimeters",
-                    "Shift-based work around machines"
-                  ],
-                  "solutions": [
-                    "Rugged housings and monthly cleaning",
-                    "PTZ and long-range camera servicing",
-                    "Visits planned around shift changes"
-                  ],
-                  "stat": {
-                    "value": "150+",
-                    "label": "Plants and warehouses"
-                  }
-                }
               ]
             }
           }
@@ -3159,201 +2680,6 @@
             }
           }
         },
-        "Openings": {
-          "variants": {
-            "CctvOpenings1": {
-              "label": "Open Roles",
-              "title": "Current",
-              "titleHighlight": "openings",
-              "text": "Join a growing team that keeps thousands of camera systems working.",
-              "countLabel": "open roles",
-              "dutiesTitle": "What you will do",
-              "needsTitle": "What you need",
-              "buttonText": "Apply Now",
-              "buttonUrl": "#apply",
-              "items": [
-                {
-                  "id": "field-tech",
-                  "title": "CCTV Field Technician",
-                  "text": "Service, repair and install camera systems on customer sites.",
-                  "facts": [
-                    {
-                      "id": "place",
-                      "icon": "PiMapPin",
-                      "text": "Mumbai & Pune"
-                    },
-                    {
-                      "id": "type",
-                      "icon": "PiBriefcase",
-                      "text": "Full time"
-                    },
-                    {
-                      "id": "exp",
-                      "icon": "PiMedal",
-                      "text": "1–3 years"
-                    }
-                  ],
-                  "duties": [
-                    "Carry out preventive maintenance visits",
-                    "Diagnose and repair camera and recorder faults",
-                    "Write clear visit reports with photos"
-                  ],
-                  "needs": [
-                    "ITI or diploma in electronics",
-                    "Hands-on CCTV experience",
-                    "Two-wheeler and licence"
-                  ]
-                },
-                {
-                  "id": "network-eng",
-                  "title": "IP Network Engineer",
-                  "text": "Design and look after the networks behind large IP camera systems.",
-                  "facts": [
-                    {
-                      "id": "place",
-                      "icon": "PiMapPin",
-                      "text": "Bengaluru"
-                    },
-                    {
-                      "id": "type",
-                      "icon": "PiBriefcase",
-                      "text": "Full time"
-                    },
-                    {
-                      "id": "exp",
-                      "icon": "PiMedal",
-                      "text": "3–5 years"
-                    }
-                  ],
-                  "duties": [
-                    "Plan VLANs, PoE and bandwidth for camera networks",
-                    "Harden recorders and remote access",
-                    "Support field teams on complex faults"
-                  ],
-                  "needs": [
-                    "CCNA or similar",
-                    "Experience with IP video systems",
-                    "Clear written English"
-                  ]
-                },
-                {
-                  "id": "monitor-op",
-                  "title": "Monitoring Centre Operator",
-                  "text": "Watch system health for our clients and act on alerts, day or night.",
-                  "facts": [
-                    {
-                      "id": "place",
-                      "icon": "PiMapPin",
-                      "text": "Mumbai"
-                    },
-                    {
-                      "id": "type",
-                      "icon": "PiBriefcase",
-                      "text": "Rotating shifts"
-                    },
-                    {
-                      "id": "exp",
-                      "icon": "PiMedal",
-                      "text": "0–2 years"
-                    }
-                  ],
-                  "duties": [
-                    "Respond to offline and recording alerts",
-                    "Call clients and dispatch technicians",
-                    "Log every event clearly"
-                  ],
-                  "needs": [
-                    "Graduate in any field",
-                    "Calm under pressure",
-                    "Comfortable with shift work"
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        "CareerForm": {
-          "variants": {
-            "CctvCareerForm1": {
-              "id": "apply",
-              "label": "Apply Now",
-              "title": "Start your career",
-              "titleHighlight": "with Sentrova",
-              "text": "Send your details and we will get back to you within a week.",
-              "image": "/images/common/careers-team.webp",
-              "imageAlt": "Our team working together",
-              "steps": [
-                {
-                  "id": "apply",
-                  "label": "Apply online"
-                },
-                {
-                  "id": "call",
-                  "label": "Phone chat"
-                },
-                {
-                  "id": "test",
-                  "label": "Practical test"
-                },
-                {
-                  "id": "offer",
-                  "label": "Offer"
-                }
-              ],
-              "form": {
-                "title": "Your application"
-              },
-              "fields": {
-                "name": {
-                  "label": "Full Name",
-                  "placeholder": "Your name"
-                },
-                "email": {
-                  "label": "Email Address",
-                  "placeholder": "you@example.com"
-                },
-                "phone": {
-                  "label": "Phone Number",
-                  "placeholder": "+91 00000 00000"
-                },
-                "role": {
-                  "label": "Role",
-                  "placeholder": "Choose a role"
-                },
-                "experience": {
-                  "label": "Experience",
-                  "placeholder": "Choose your experience"
-                },
-                "link": {
-                  "label": "CV or LinkedIn Link",
-                  "placeholder": "https://"
-                },
-                "message": {
-                  "label": "Tell Us About You",
-                  "placeholder": "A few lines about your experience (optional)"
-                }
-              },
-              "roleOptions": [
-                "CCTV Field Technician",
-                "IP Network Engineer",
-                "Monitoring Centre Operator",
-                "Other"
-              ],
-              "experienceOptions": [
-                "Fresher",
-                "Less than 1 year",
-                "1 – 3 years",
-                "3 – 5 years",
-                "More than 5 years"
-              ],
-              "button": "Send Application",
-              "sending": "Sending...",
-              "successTitle": "Thank you, {name}!",
-              "success": "We have your application. Our hiring team will get back to you within a week.",
-              "closeLabel": "Close message"
-            }
-          }
-        },
         "Newsletter": {
           "variants": {
             "CctvNewsletter1": {
@@ -3449,318 +2775,6 @@
               "successTitle": "Thanks, {name}!",
               "success": "Your estimate is on its way. An engineer will call to confirm it and book a survey.",
               "closeLabel": "Close message"
-            }
-          }
-        },
-        "Emergency": {
-          "variants": {
-            "CctvEmergency1": {
-              "label": "24/7 Emergency",
-              "title": "Camera down?",
-              "titleHighlight": "We are on our way",
-              "text": "Dead cameras, a failed recorder or footage you urgently need: our emergency team answers day and night and reaches most sites within four hours.",
-              "call": {
-                "label": "Call the emergency line",
-                "text": "+91 00000 00000",
-                "url": "tel:+910000000000"
-              },
-              "whatsapp": {
-                "text": "WhatsApp Us",
-                "url": "https://wa.me/910000000000"
-              },
-              "times": {
-                "title": "Response times",
-                "items": [
-                  {
-                    "id": "enterprise",
-                    "label": "Enterprise plan",
-                    "value": "2 hours"
-                  },
-                  {
-                    "id": "pro",
-                    "label": "Pro plan",
-                    "value": "4 hours"
-                  },
-                  {
-                    "id": "basic",
-                    "label": "Basic plan & others",
-                    "value": "Same day"
-                  }
-                ]
-              },
-              "image": "/images/common/emergency-technician.webp",
-              "imageAlt": "A technician repairing a security camera",
-              "badge": {
-                "value": "3.2 hrs",
-                "label": "Average response time"
-              }
-            }
-          }
-        },
-        "Audit": {
-          "variants": {
-            "CctvAudit1": {
-              "label": "Security Audit",
-              "title": "Find the gaps before",
-              "titleHighlight": "someone else does",
-              "text": "Our audit tests your whole system, from camera angles to cyber security, and scores each part so you know exactly what to fix first.",
-              "points": [
-                "Blind spots and coverage gaps mapped",
-                "Image quality tested by day and night",
-                "Recorder, storage and retention checked",
-                "Network and cyber security reviewed",
-                "A scored report with a clear action plan"
-              ],
-              "buttonText": "Get a Quote",
-              "buttonUrl": "/get-a-quote",
-              "report": {
-                "image": "/images/common/audit-dashboard.webp",
-                "imageAlt": "A security dashboard on a screen",
-                "label": "Sample Report",
-                "title": "Site Audit Score",
-                "site": "Retail store · 24 cameras",
-                "scoreLabel": "Overall",
-                "items": [
-                  {
-                    "id": "coverage",
-                    "icon": "PiCornersOut",
-                    "label": "Coverage",
-                    "score": 82
-                  },
-                  {
-                    "id": "image",
-                    "icon": "PiEye",
-                    "label": "Image quality",
-                    "score": 64
-                  },
-                  {
-                    "id": "recording",
-                    "icon": "PiHardDrives",
-                    "label": "Recording & storage",
-                    "score": 91
-                  },
-                  {
-                    "id": "network",
-                    "icon": "PiNetwork",
-                    "label": "Network health",
-                    "score": 76
-                  },
-                  {
-                    "id": "cyber",
-                    "icon": "PiLockKey",
-                    "label": "Cyber security",
-                    "score": 42
-                  }
-                ],
-                "legend": [
-                  "Good (80+)",
-                  "Needs work (50–79)",
-                  "At risk (below 50)"
-                ]
-              }
-            }
-          }
-        },
-        "Brands": {
-          "variants": {
-            "CctvBrands1": {
-              "label": "Brands We Service",
-              "title": "Every major",
-              "titleHighlight": "camera and recorder brand",
-              "text": "Our engineers are trained on the systems below, and we carry common spares for most of them.",
-              "inStockLabel": "Spares in stock",
-              "onOrderLabel": "Spares on order",
-              "note": "Do not see your brand? We service most other makes too. Just ask.",
-              "items": [
-                {
-                  "id": "hikvision",
-                  "name": "Hikvision",
-                  "products": [
-                    "IP cameras",
-                    "NVRs",
-                    "Turbo HD"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "dahua",
-                  "name": "Dahua",
-                  "products": [
-                    "IP cameras",
-                    "XVRs",
-                    "PTZ"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "cpplus",
-                  "name": "CP Plus",
-                  "products": [
-                    "HD cameras",
-                    "DVRs",
-                    "IP cameras"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "axis",
-                  "name": "Axis",
-                  "products": [
-                    "IP cameras",
-                    "Encoders",
-                    "Body cams"
-                  ],
-                  "inStock": false
-                },
-                {
-                  "id": "bosch",
-                  "name": "Bosch",
-                  "products": [
-                    "IP cameras",
-                    "Recorders",
-                    "Alarms"
-                  ],
-                  "inStock": false
-                },
-                {
-                  "id": "hanwha",
-                  "name": "Hanwha Vision",
-                  "products": [
-                    "IP cameras",
-                    "NVRs",
-                    "PTZ"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "honeywell",
-                  "name": "Honeywell",
-                  "products": [
-                    "Cameras",
-                    "Recorders",
-                    "Access control"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "uniview",
-                  "name": "Uniview",
-                  "products": [
-                    "IP cameras",
-                    "NVRs",
-                    "PTZ"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "godrej",
-                  "name": "Godrej",
-                  "products": [
-                    "Cameras",
-                    "DVRs",
-                    "Video door phones"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "panasonic",
-                  "name": "i-PRO (Panasonic)",
-                  "products": [
-                    "IP cameras",
-                    "Recorders"
-                  ],
-                  "inStock": false
-                },
-                {
-                  "id": "zkteco",
-                  "name": "ZKTeco",
-                  "products": [
-                    "Biometrics",
-                    "Access control"
-                  ],
-                  "inStock": true
-                },
-                {
-                  "id": "ezviz",
-                  "name": "EZVIZ",
-                  "products": [
-                    "Wi-Fi cameras",
-                    "Home kits"
-                  ],
-                  "inStock": true
-                }
-              ]
-            }
-          }
-        },
-        "Monitoring": {
-          "variants": {
-            "CctvMonitoring1": {
-              "label": "Remote Monitoring",
-              "title": "We watch your cameras",
-              "titleHighlight": "so you don't have to",
-              "text": "Our monitoring centre checks every camera and recorder around the clock and acts the moment something goes wrong.",
-              "points": [
-                "Alerts within minutes of a camera going offline",
-                "Daily checks that every recorder is recording",
-                "Early warnings on failing drives",
-                "A technician sent automatically when needed"
-              ],
-              "buttonText": "Add Monitoring",
-              "buttonUrl": "/contact-us",
-              "onlineLabel": "Online",
-              "offlineLabel": "Offline",
-              "feeds": [
-                {
-                  "id": "gate",
-                  "name": "CAM 01 · Main Gate",
-                  "image": "/images/common/camera-feed-street.webp",
-                  "imageAlt": "A street seen from a gate camera",
-                  "online": true
-                },
-                {
-                  "id": "lobby",
-                  "name": "CAM 04 · Control Room",
-                  "image": "/images/common/monitoring-room.webp",
-                  "imageAlt": "A monitoring room with screens",
-                  "online": true
-                },
-                {
-                  "id": "yard",
-                  "name": "CAM 09 · Loading Yard",
-                  "image": "/images/projects/logistics-warehouse.webp",
-                  "imageAlt": "A warehouse loading yard",
-                  "online": true
-                },
-                {
-                  "id": "roof",
-                  "name": "CAM 14 · Roof",
-                  "image": "/images/common/city-aerial.webp",
-                  "imageAlt": "City roofs seen from above",
-                  "online": false
-                }
-              ],
-              "alertsTitle": "Recent alerts",
-              "alerts": [
-                {
-                  "id": "a1",
-                  "icon": "PiWifiSlash",
-                  "text": "CAM 14 offline – technician dispatched",
-                  "time": "2 min ago"
-                },
-                {
-                  "id": "a2",
-                  "icon": "PiHardDrives",
-                  "text": "NVR 2 drive health warning",
-                  "time": "1 hr ago"
-                },
-                {
-                  "id": "a3",
-                  "icon": "PiCheckCircle",
-                  "text": "Daily recording check passed",
-                  "time": "6 hrs ago"
-                }
-              ]
             }
           }
         },
@@ -4471,7 +3485,7 @@
                     {
                       "id": "plans",
                       "label": "AMC Plans",
-                      "url": "/maintenance-plans"
+                      "url": "/amc-plans"
                     },
                     {
                       "id": "projects",
@@ -4487,11 +3501,6 @@
                       "id": "contact",
                       "label": "Contact Us",
                       "url": "/contact-us"
-                    },
-                    {
-                      "id": "how",
-                      "label": "How It Works",
-                      "url": "/how-it-works"
                     }
                   ]
                 },
@@ -4511,26 +3520,6 @@
                       "url": "/services/service-details"
                     },
                     {
-                      "id": "emergency",
-                      "label": "Emergency Repair",
-                      "url": "/emergency-repair"
-                    },
-                    {
-                      "id": "audit",
-                      "label": "Security Audit",
-                      "url": "/security-audit"
-                    },
-                    {
-                      "id": "monitoring",
-                      "label": "Remote Monitoring",
-                      "url": "/remote-monitoring"
-                    },
-                    {
-                      "id": "brands",
-                      "label": "Brands We Service",
-                      "url": "/brands-we-service"
-                    },
-                    {
                       "id": "quote",
                       "label": "Get a Quote",
                       "url": "/get-a-quote"
@@ -4542,11 +3531,6 @@
                   "icon": "PiBuildings",
                   "title": "Company",
                   "links": [
-                    {
-                      "id": "industries",
-                      "label": "Industries",
-                      "url": "/industries"
-                    },
                     {
                       "id": "project",
                       "label": "Project Details",
@@ -4561,11 +3545,6 @@
                       "id": "team",
                       "label": "Our Team",
                       "url": "/team"
-                    },
-                    {
-                      "id": "careers",
-                      "label": "Careers",
-                      "url": "/careers"
                     },
                     {
                       "id": "testimonials",
@@ -4779,7 +3758,7 @@
                 }
               ]
             },
-            "maintenance-plans": {
+            "amc-plans": {
               "components": [
                 {
                   "key": "Plans",
@@ -4788,50 +3767,6 @@
                 {
                   "key": "Warranty",
                   "component": "CctvWarranty1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
-                }
-              ]
-            },
-            "how-it-works": {
-              "components": [
-                {
-                  "key": "Process",
-                  "component": "CctvProcess1"
-                },
-                {
-                  "key": "VisitSteps",
-                  "component": "CctvVisitSteps1"
-                },
-                {
-                  "key": "Checklist",
-                  "component": "CctvChecklist1"
-                },
-                {
-                  "key": "Stats",
-                  "component": "CctvStats1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
-                }
-              ]
-            },
-            "industries": {
-              "components": [
-                {
-                  "key": "Industries",
-                  "component": "CctvIndustries1"
-                },
-                {
-                  "key": "Projects",
-                  "component": "CctvProjects1"
-                },
-                {
-                  "key": "Testimonials",
-                  "component": "CctvTestimonials1"
                 },
                 {
                   "key": "Cta",
@@ -4887,22 +3822,6 @@
                 }
               ]
             },
-            "careers": {
-              "components": [
-                {
-                  "key": "Features",
-                  "component": "CctvFeatures3"
-                },
-                {
-                  "key": "Openings",
-                  "component": "CctvOpenings1"
-                },
-                {
-                  "key": "CareerForm",
-                  "component": "CctvCareerForm1"
-                }
-              ]
-            },
             "testimonials": {
               "components": [
                 {
@@ -4952,78 +3871,6 @@
                 {
                   "key": "Faq",
                   "component": "CctvFaq1"
-                }
-              ]
-            },
-            "emergency-repair": {
-              "components": [
-                {
-                  "key": "Features",
-                  "component": "CctvFeatures5"
-                },
-                {
-                  "key": "Emergency",
-                  "component": "CctvEmergency1"
-                },
-                {
-                  "key": "Faq",
-                  "component": "CctvFaq1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
-                }
-              ]
-            },
-            "security-audit": {
-              "components": [
-                {
-                  "key": "Audit",
-                  "component": "CctvAudit1"
-                },
-                {
-                  "key": "Checklist",
-                  "component": "CctvChecklist1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
-                }
-              ]
-            },
-            "brands-we-service": {
-              "components": [
-                {
-                  "key": "Brands",
-                  "component": "CctvBrands1"
-                },
-                {
-                  "key": "Stats",
-                  "component": "CctvStats1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
-                }
-              ]
-            },
-            "remote-monitoring": {
-              "components": [
-                {
-                  "key": "Features",
-                  "component": "CctvFeatures4"
-                },
-                {
-                  "key": "Monitoring",
-                  "component": "CctvMonitoring1"
-                },
-                {
-                  "key": "Plans",
-                  "component": "CctvPlans1"
-                },
-                {
-                  "key": "Cta",
-                  "component": "CctvCta1"
                 }
               ]
             },
