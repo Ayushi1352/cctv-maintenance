@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { Manrope, Sora } from "next/font/google";
+import rawData from "@/data/templates.json";
+import type { LinkItem, SentrovaTemplateData, ThemeFontVariables } from "@/types/templates.types";
+import { Header } from "@/components/common/Header";
+import { Footer } from "@/components/common/Footer";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import "./globals.css";
+
+// Manrope sets the text (regular to bold); Sora, a little wider and more technical, sets the titles.
+const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], fallback: ["Arial", "sans-serif"], variable: "--font-manrope" });
+const sora = Sora({ subsets: ["latin"], weight: ["500", "600", "700"], fallback: ["Arial", "sans-serif"], variable: "--font-sora" });
+
+const templateData: SentrovaTemplateData = rawData;
+const sectionData = templateData.categories.CctvMaintenance.sections;
+const commonData = templateData.common;
+const headerData = sectionData.Header?.variants?.CctvHeader1;
+// Every page the header links to and the footer's extra pages, so the footer's lists can pick theirs by id
+const footerLinks: LinkItem[] = [...(headerData?.navLinks ?? []), ...commonData.Footer.extraLinks];
+
+const fontVariables: ThemeFontVariables = {
+  "--font-primary": commonData.theme.fonts.primary,
+  "--font-display": commonData.theme.fonts.display,
+};
+
+export const metadata: Metadata = {
+  title: {
+    default: commonData.metadata.title,
+    template: `%s | ${commonData.metadata.siteName}`,
+  },
+  description: commonData.metadata.description,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang={commonData.metadata.lang}
+      style={fontVariables}
+      data-scroll-behavior="smooth"
+      // Root font size: 16px, and from 1024px up it follows a 1920px canvas (1rem = 1/124 of the screen, at most 15.5px),
+      // so 1920px, 1440px and 1024px screens show exactly the same layout, only scaled.
+      // Every size on the page is in rem, so it all scales together.
+      className={`${manrope.variable} ${sora.variable} h-full text-[16px] lg:text-[length:min(15.5px,calc(100vw/124))] scroll-smooth antialiased [&_:where(a[href],button:not(:disabled),select,summary,label[for],[role=button])]:cursor-pointer motion-reduce:scroll-auto motion-reduce:[&_*]:!duration-[0.01ms] motion-reduce:[&_*]:![animation-play-state:paused]`}
+    >
+      <body className="min-h-full bg-[var(--color-bg-backdrop)] font-sans text-[var(--color-text)] selection:bg-[var(--color-brand)] selection:text-[var(--color-ink)]">
+        {/*
+          The whole site sits in one frame, at most 1920px wide and centred. Up to 1920px it fills the screen; on wider
+          screens or when the browser is zoomed out the page stays in the middle with equal space on both sides.
+          It is also the box absolutely placed elements are measured from, so none of them can widen the page.
+          --section-gap is the space above and below every section: 56px on phones and tablets, 5rem from 1024px up.
+        */}
+        <div className="relative mx-auto flex min-h-screen w-full max-w-[124rem] flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3.5rem] lg:[--section-gap:5rem]">
+          <Header data={headerData} company={commonData.company} />
+          <ScrollToTop>
+            {children}
+            <ScrollReveal />
+          </ScrollToTop>
+          <Footer data={commonData.Footer} company={commonData.company} links={footerLinks} />
+        </div>
+      </body>
+    </html>
+  );
+}

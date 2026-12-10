@@ -1,0 +1,48 @@
+import type { PaginationProps } from "@/types/templates.types";
+import { Icon } from "@/components/ui/Icon";
+import { fill } from "@/components/ui/text";
+
+const squareClass = "grid size-11 place-items-center rounded-full font-sans text-[0.95rem] font-semibold transition-colors lg:size-[4.6rem] lg:text-[1.25rem]";
+const arrowClass = `${squareClass} border border-[var(--color-border-strong)] bg-[var(--color-bg-card)] text-[var(--color-ink)] enabled:hover:bg-[var(--color-ink)] enabled:hover:text-[var(--color-brand)] disabled:opacity-40 lg:border-[0.0625rem]`;
+
+/**
+ * Page numbers under a grid, centred: an arrow, one round button per page and an arrow. The current page is amber,
+ * the others outlined; the arrows are dimmed at either end. Nothing shows when there is one page.
+ */
+export const Pagination = ({ data, current, count, onChange }: PaginationProps) => {
+  if (count < 2) return null;
+
+  return (
+    <nav aria-label={data.label} className="mt-10 flex justify-center lg:mt-[4rem]">
+      <ul className="flex items-center gap-2 lg:gap-[1rem]">
+        <li>
+          <button type="button" aria-label={data.previousLabel} disabled={current === 1} onClick={() => onChange(current - 1)} className={arrowClass}>
+            <Icon name="PiArrowLeftBold" className="size-4 lg:size-[1.6rem]" />
+          </button>
+        </li>
+        {Array.from({ length: count }, (_, i) => i + 1).map((number) => (
+          <li key={number}>
+            <button
+              type="button"
+              aria-label={fill(data.pageLabel, { page: number })}
+              aria-current={number === current ? "page" : undefined}
+              onClick={() => onChange(number)}
+              className={`${squareClass} ${
+                number === current
+                  ? "bg-[var(--color-brand)] text-[var(--color-ink)]"
+                  : "border border-[var(--color-border-strong)] bg-[var(--color-bg-card)] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-chalk)] lg:border-[0.0625rem]"
+              }`}
+            >
+              {number}
+            </button>
+          </li>
+        ))}
+        <li>
+          <button type="button" aria-label={data.nextLabel} disabled={current === count} onClick={() => onChange(current + 1)} className={arrowClass}>
+            <Icon name="PiArrowRightBold" className="size-4 lg:size-[1.6rem]" />
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+};

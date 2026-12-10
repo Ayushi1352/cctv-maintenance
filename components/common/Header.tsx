@@ -1,0 +1,196 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { HeaderProps } from "@/types/templates.types";
+import { Icon } from "@/components/ui/Icon";
+import { Logo } from "@/components/ui/Logo";
+import { buttonArrow, buttonClass } from "@/components/ui/classes";
+import { isCurrent } from "@/components/ui/links";
+
+/**
+ * Fixed over the top of every page, graphite. From 1024px up a slim darker bar runs above it with the phone, the e-mail,
+ * the hours and, on the right, the red "24/7 Emergency" link; it folds away once the page scrolls (the main bar then gets
+ * a frosted look and a shadow). The main bar: the logo on the left, the links in the middle (the current page white
+ * with an amber dot under it) and the amber button on the right.
+ * Phones and tablets get a round menu button that slides in a graphite drawer from the right: the main links, the button and the emergency line at its foot.
+ */
+export const Header = ({ data, company }: HeaderProps) => {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // a new page closes the menus
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!data) return null;
+
+  const close = () => setOpen(false);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 mx-auto max-w-[124rem]">
+      {/* the slim bar above the menu, from 1024px up; it folds away on scroll */}
+      <div
+        className={`hidden overflow-hidden border-b-[0.0625rem] border-[var(--color-ink-line)] bg-[var(--color-ink-deep)] transition-[max-height,opacity] duration-300 lg:block ${scrolled ? "max-h-0 opacity-0" : "max-h-[4rem] opacity-100"}`}
+      >
+        <div className="flex h-[4rem] items-center gap-[3.2rem] px-[6rem] font-sans text-[1.08rem] text-[var(--color-chalk-70)]">
+          {data.topBar.items.map((item) => {
+            const content = (
+              <>
+                <Icon name={item.icon} className="size-[1.4rem] text-[var(--color-brand)]" />
+                {item.text}
+              </>
+            );
+            return item.url ? (
+              <a key={item.id} href={item.url} className="flex items-center gap-[0.7rem] transition-colors hover:text-[var(--color-chalk)]">
+                {content}
+              </a>
+            ) : (
+              <span key={item.id} className="flex items-center gap-[0.7rem]">
+                {content}
+              </span>
+            );
+          })}
+          <Link href={data.topBar.emergencyUrl} className="ml-auto flex items-center gap-[0.8rem] font-semibold text-[var(--color-chalk)] transition-colors hover:text-[var(--color-brand)]">
+            <span aria-hidden="true" className="size-[0.7rem] animate-rec rounded-full bg-[var(--color-rec)]" />
+            <Icon name={data.topBar.emergencyIcon} className="size-[1.4rem] text-[var(--color-rec)]" />
+            {data.topBar.emergencyText}
+          </Link>
+        </div>
+      </div>
+
+      <div
+        className={`relative flex items-center gap-4 border-b border-[var(--color-ink-line)] px-4 transition-[height,background-color,box-shadow] duration-300 sm:px-6 md:px-10 lg:gap-[3rem] lg:border-b-[0.0625rem] lg:px-[6rem] ${
+          scrolled ? "h-16 bg-[rgba(14,19,26,0.92)] shadow-[0_0.8rem_2.4rem_rgba(0,0,0,0.25)] backdrop-blur-md lg:h-[7rem]" : "h-[4.5rem] bg-[var(--color-ink)] lg:h-[8.2rem]"
+        }`}
+      >
+        <Link href={data.logoUrl} onClick={close} aria-label={data.homeLabel} className="shrink-0 transition-opacity duration-300 hover:opacity-85">
+          <Logo company={company} className="text-[0.88rem] lg:text-[1.4rem]" />
+        </Link>
+
+        <nav aria-label={data.mainNavLabel} className="mx-auto hidden lg:block">
+          <ul className="flex items-center gap-[0.4rem]">
+            {data.navLinks.map((link) => {
+              const current = isCurrent(link.url, pathname);
+              return (
+                <li key={link.id}>
+                  <Link
+                    href={link.url}
+                    aria-current={current && link.url === pathname ? "page" : undefined}
+                    className={`relative flex items-center whitespace-nowrap px-[1.3rem] py-[1.2rem] font-sans text-[1.32rem] font-semibold leading-none transition-colors duration-300 after:absolute after:bottom-[0.1rem] after:left-1/2 after:size-[0.5rem] after:-translate-x-1/2 after:rounded-full after:bg-[var(--color-brand)] after:transition-transform after:duration-300 ${
+                      current ? "text-[var(--color-white)] after:scale-100" : "text-[var(--color-chalk-70)] after:scale-0 hover:text-[var(--color-white)] hover:after:scale-100"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2.5 lg:ml-0">
+          <Link
+            href={data.buttonUrl}
+            aria-current={pathname === data.buttonUrl ? "page" : undefined}
+            className={`${buttonClass} h-11 gap-2 rounded-md px-5 text-[0.9rem] max-sm:hidden lg:h-[4.6rem] lg:gap-[0.7rem] lg:rounded-[0.6rem] lg:px-[2.4rem] lg:text-[1.15rem]`}
+          >
+            {data.buttonText}
+            <Icon name="PiArrowRightBold" className={`${buttonArrow} size-4 lg:size-[1.3rem]`} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={data.openMenuLabel}
+            className="grid size-11 place-items-center rounded-full border border-[var(--color-chalk-30)] text-[var(--color-chalk)] transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-[var(--color-ink)] lg:hidden"
+          >
+            <Icon name="PiListBold" className="size-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* the page behind the open menu is dimmed, a tap on it closes the menu */}
+      <div
+        aria-hidden="true"
+        onClick={close}
+        className={`fixed inset-0 bg-[var(--color-overlay)] transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      {/* phones and tablets: a graphite drawer from the right, the full height of the screen */}
+      <nav
+        id="mobile-menu"
+        aria-label={data.mobileNavLabel}
+        className={`fixed inset-y-0 right-0 flex w-[min(24rem,90vw)] flex-col bg-[var(--color-ink)] transition-[transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          open ? "visible translate-x-0" : "invisible translate-x-full"
+        }`}
+      >
+        <div className="flex h-[4.5rem] shrink-0 items-center justify-between gap-3 border-b border-[var(--color-ink-line)] px-5">
+          <Logo company={company} className="min-w-0 text-[0.8rem]" />
+          <button
+            type="button"
+            onClick={close}
+            aria-label={data.closeMenuLabel}
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-[var(--color-chalk-30)] text-[var(--color-chalk)] transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-[var(--color-ink)]"
+          >
+            <Icon name="PiXBold" className="size-5" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-3">
+          <ul>
+            {data.navLinks.map((link) => (
+              <li key={link.id} className="border-b border-[var(--color-ink-line)]">
+                <Link
+                  href={link.url}
+                  onClick={close}
+                  aria-current={pathname === link.url ? "page" : undefined}
+                  className={`group flex items-center gap-3 py-2.5 font-display text-[1.02rem] font-semibold transition-colors ${
+                    isCurrent(link.url, pathname) ? "text-[var(--color-brand)]" : "text-[var(--color-chalk)] hover:text-[var(--color-brand-light)]"
+                  }`}
+                >
+                  {link.label}
+                  <Icon name="PiArrowUpRightBold" className="ml-auto size-4 text-[var(--color-brand)] transition-transform group-hover:rotate-45" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="shrink-0 space-y-2.5 border-t border-[var(--color-ink-line)] p-4">
+          <Link href={data.buttonUrl} onClick={close} className={`${buttonClass} h-11 w-full gap-2 rounded-md text-[0.95rem]`}>
+            {data.buttonText}
+            <Icon name="PiArrowRightBold" className={`${buttonArrow} size-5`} />
+          </Link>
+          <Link
+            href={data.topBar.emergencyUrl}
+            onClick={close}
+            className="flex items-center justify-center gap-2 font-sans text-[0.9rem] font-semibold text-[var(--color-chalk)] transition-colors hover:text-[var(--color-brand-light)]"
+          >
+            <span className="size-2 animate-rec rounded-full bg-[var(--color-rec)]" />
+            {data.topBar.emergencyText}
+          </Link>
+        </div>
+      </nav>
+    </header>
+  );
+};

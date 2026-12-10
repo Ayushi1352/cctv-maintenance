@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-primary: Arial, sans-serif;
+  --font-display: Arial, sans-serif;
+
+  /* Sentrova theme: graphite like a camera body, a signal amber for actions, a recording red and an online green */
+  /* Graphite (the dark bands, the header and the footer), a lighter graphite for blocks on it, and the lines on it */
+  --color-ink: #0e131a;
+  --color-ink-deep: #080b10;
+  --color-ink-card: #161d27;
+  --color-ink-line: #27313e;
+  /* Signal amber (buttons, icons, highlights), a lighter amber for hover, a deep amber for small words on white, pale for tints */
+  --color-brand: #f5a524;
+  --color-brand-hover: #ffbb4d;
+  --color-brand-deep: #8f5400;
+  --color-brand-light: #ffc861;
+  --color-brand-soft: #fff4de;
+  /* Recording red: the REC dot, faults and emergencies; online green: healthy cameras and the thank-you card */
+  --color-rec: #ff4d3d;
+  --color-ok: #1fa96a;
+  --color-ok-soft: #e1f5ea;
+  /* online green on graphite, and its faint tint */
+  --color-ok-light: #46d494;
+
+  /* Text */
+  --color-text: #1a212b;
+  --color-text-soft: #566170;
+  --color-text-muted: #6e7887;
+  --color-white: #ffffff;
+  /* light text on graphite, softer for paragraphs, and faint for lines and chips */
+  --color-chalk: #f3f5f8;
+  --color-chalk-70: rgba(243, 245, 248, 0.72);
+  --color-chalk-50: rgba(243, 245, 248, 0.52);
+  --color-chalk-30: rgba(243, 245, 248, 0.28);
+  --color-chalk-12: rgba(243, 245, 248, 0.12);
+  --color-chalk-6: rgba(243, 245, 248, 0.06);
+
+  /* Backgrounds and borders */
+  --color-bg-main: #ffffff;
+  /* a cool light grey: every other band of a page */
+  --color-bg-tint: #f3f4f6;
+  --color-bg-card: #ffffff;
+  /* Shown on both sides of the page when the screen is wider than 1920px (or the browser is zoomed out). */
+  --color-bg-backdrop: #dfe3e8;
+  --color-border: #e3e6eb;
+  --color-border-strong: #c7cdd6;
+
+  /* Shadows and overlays */
+  --color-shadow-soft: rgba(14, 19, 26, 0.06);
+  --color-shadow: rgba(14, 19, 26, 0.12);
+  --color-overlay: rgba(8, 11, 16, 0.65);
+  /* the photo shades: almost solid graphite where text sits, clear where the photo shows */
+  --color-shade: rgba(10, 14, 20, 0.92);
+  --color-shade-mid: rgba(10, 14, 20, 0.72);
+  --color-shade-soft: rgba(10, 14, 20, 0.35);
+  --color-shade-clear: rgba(10, 14, 20, 0);
+  /* faint amber tints */
+  --color-brand-12: rgba(245, 165, 36, 0.14);
+  --color-brand-30: rgba(245, 165, 36, 0.4);
+  /* a panel over photos */
+  --color-glass: rgba(14, 19, 26, 0.78);
+  /* the fine grid drawn on the dark bands, like a monitor overlay */
+  --grid-line: rgba(243, 245, 248, 0.045);
+}

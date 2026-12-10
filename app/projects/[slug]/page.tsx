@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import rawData from "@/data/templates.json";
+import type { SentrovaTemplateData } from "@/types/templates.types";
+import { slugsOf } from "@/components/ui/links";
+import { Breadcrumb } from "@/components/common/Breadcrumb";
+import { ProjectDetail } from "@/components/sections/ProjectDetail";
+import { Projects } from "@/components/sections/Projects";
+import { Cta } from "@/components/sections/Cta";
+
+// One common detail page for every project: every card links to /projects/project-details, the only slug.
+export const metadata: Metadata = { ...(rawData as SentrovaTemplateData).common.projectDetailBreadcrumb?.seo };
+
+/** The slugs of the cards' links in templates.json; any other slug is a 404 */
+const slugs = slugsOf((rawData as SentrovaTemplateData).categories.CctvMaintenance.sections.Projects?.variants?.CctvProjects2?.items);
+
+export function generateStaticParams() {
+  return slugs.map((slug) => ({ slug }));
+}
+
+export default async function ProjectDetailsPage({ params }: PageProps<"/projects/[slug]">) {
+  const { slug } = await params;
+  if (!slugs.includes(slug)) notFound();
+
+  const templateData: SentrovaTemplateData = rawData;
+  const sectionData = templateData?.categories?.CctvMaintenance?.sections;
+  const commonData = templateData?.common;
+  if (!sectionData || !commonData) return null;
+
+  return (
+    <main className="flex-1">
+      <Breadcrumb data={commonData.projectDetailBreadcrumb} globalUI={commonData.globalUI} />
+      <ProjectDetail data={sectionData.ProjectDetail?.variants?.CctvProjectDetail1} />
+      <Projects data={sectionData.Projects?.variants?.CctvProjects3} tone="tint" />
+      <Cta data={sectionData.Cta?.variants?.CctvCta1} />
+    </main>
+  );
+}
