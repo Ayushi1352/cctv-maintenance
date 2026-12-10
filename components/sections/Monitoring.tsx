@@ -1,9 +1,13 @@
+import type { MonitoringData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { MonitoringProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: MonitoringData;
+};
 
 /**
  * Remote monitoring, on graphite with the monitor grid. From 1024px up the heading, the checklist and the amber button
@@ -11,7 +15,7 @@ import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, radius, s
  * scan line running down it, the camera's name and a green or red status dot), then a strip of the latest alerts with
  * their times. Phones and tablets: the words, then the wall.
  */
-export const Monitoring = ({ data }: MonitoringProps) => {
+export const Monitoring = ({ data }: Props) => {
   if (!data) return null;
 
   return (

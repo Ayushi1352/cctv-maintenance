@@ -1,7 +1,3 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
-
-/* ---------- Shared building blocks ---------- */
-
 export interface ThemeFonts {
   primary: string;
   display: string;
@@ -9,12 +5,6 @@ export interface ThemeFonts {
 
 export interface ThemeData {
   fonts: ThemeFonts;
-}
-
-/** The font variables set on <html> from templates.json */
-export interface ThemeFontVariables extends CSSProperties {
-  "--font-primary": string;
-  "--font-display": string;
 }
 
 export interface SiteMetadataData {
@@ -40,7 +30,6 @@ export interface ButtonData {
   url: string;
 }
 
-/** A section's label, its title (the highlighted words in amber) and the text under it */
 export interface HeadingData {
   label: string;
   title: string;
@@ -95,14 +84,12 @@ export interface SocialLink {
   url: string;
 }
 
-/** A phone number with a line above it */
 export interface PhoneData {
   label: string;
   text: string;
   url: string;
 }
 
-/** The card beside a section that sends people on (FAQ, blog sidebar) */
 export interface HelpCardData {
   icon: string;
   title: string;
@@ -113,7 +100,6 @@ export interface HelpCardData {
 
 export interface CompanyData {
   logo: string;
-  /** the same logo with white words, for dark backgrounds */
   logoLight: string;
   logoAlt: string;
   logoWidth: number;
@@ -121,7 +107,6 @@ export interface CompanyData {
   contactItems: ContactItem[];
 }
 
-/** A form field's label and the hint inside it */
 export interface FieldData {
   label: string;
   placeholder: string;
@@ -131,8 +116,6 @@ export interface MapData {
   title: string;
   url: string;
 }
-
-/* ---------- Common: header, footer, breadcrumb ---------- */
 
 export interface TopBarItem {
   id: string;
@@ -176,7 +159,6 @@ export interface FooterData {
   description: string;
   socialLabel: string;
   socialLinks: SocialLink[];
-  /** pages the footer lists that are not in the header menu */
   extraLinks: LinkItem[];
   linkGroups: FooterLinkGroup[];
   contactTitle: string;
@@ -218,8 +200,6 @@ export interface NotFoundData {
   seo: SeoData;
 }
 
-/* ---------- Home ---------- */
-
 export interface HeroSlide {
   id: string;
   title: string;
@@ -227,7 +207,6 @@ export interface HeroSlide {
   text: string;
   image: string;
   imageAlt: string;
-  /** the camera name on the slide's REC tag */
   camera: string;
 }
 
@@ -243,11 +222,11 @@ export interface HeroData {
 
 export interface AboutUsData extends HeadingData {
   id: string;
-  image: string;
-  imageAlt: string;
+  primaryImage: string;
+  primaryImageAlt: string;
   secondaryImage: string;
   secondaryImageAlt: string;
-  experience: {
+  badge: {
     value: string;
     label: string;
   };
@@ -272,7 +251,6 @@ export interface ServiceItem {
   categories: string[];
 }
 
-/** Page numbers under a long grid: the labels read out by screen readers */
 export interface PaginationData {
   label: string;
   previousLabel: string;
@@ -326,7 +304,7 @@ export interface PlansData extends HeadingData {
   plans: PlanItem[];
 }
 
-export interface WhyChooseUsData extends HeadingData {
+export interface WhyData extends HeadingData {
   image: string;
   imageAlt: string;
   chip: string;
@@ -417,8 +395,6 @@ export interface CtaData extends HeadingData {
   };
 }
 
-/* ---------- About, team, company ---------- */
-
 export interface FeaturesData extends HeadingData {
   items: IconCardItem[];
   note?: string;
@@ -450,8 +426,6 @@ export interface TeamData extends HeadingData {
   items: TeamMember[];
 }
 
-/* ---------- Services ---------- */
-
 export interface ServiceOverviewData extends HeadingData {
   paragraphs: string[];
   points: string[];
@@ -467,6 +441,10 @@ export interface ServiceOverviewData extends HeadingData {
       buttonUrl: string;
     };
   };
+}
+
+export interface RelatedServicesData extends HeadingData {
+  serviceIds: string[];
 }
 
 export interface ChecklistGroup {
@@ -519,8 +497,6 @@ export interface IndustriesData extends HeadingData {
   items: IndustryItem[];
 }
 
-/* ---------- Projects, gallery, reviews ---------- */
-
 export interface ProjectDetailData extends HeadingData {
   image: string;
   imageAlt: string;
@@ -546,7 +522,6 @@ export interface GalleryItem {
 
 export interface GalleryData extends HeadingData {
   filterLabel: string;
-  /** the first filter shows every photo */
   filters: OptionItem[];
   openLabel: string;
   closeLabel: string;
@@ -560,8 +535,6 @@ export interface GalleryData extends HeadingData {
 export interface ReviewsData extends HeadingData {
   items: TestimonialItem[];
 }
-
-/* ---------- Forms ---------- */
 
 export interface FormMessages {
   button: string;
@@ -642,8 +615,6 @@ export interface QuoteData extends HeadingData, FormMessages {
   serviceOptions: string[];
 }
 
-/* ---------- Help pages ---------- */
-
 export interface EmergencyData extends HeadingData {
   call: PhoneData;
   whatsapp: ButtonData;
@@ -665,7 +636,6 @@ export interface AuditData extends HeadingData {
     site: string;
     scoreLabel: string;
     items: { id: string; icon: string; label: string; score: number }[];
-    /** what the green, amber and red bars mean */
     legend: string[];
   };
 }
@@ -710,8 +680,6 @@ export interface WarrantyData extends HeadingData {
   periods: { title: string; items: StatItem[]; note: string };
 }
 
-/* ---------- Blog ---------- */
-
 export interface BlogGridData {
   featuredLabel: string;
   readMoreText: string;
@@ -721,7 +689,6 @@ export interface BlogGridData {
 
 export interface BlogBlock {
   id: string;
-  /** "heading", "paragraph", "quote" or "list" */
   type: string;
   text?: string;
   items?: string[];
@@ -749,8 +716,6 @@ export interface BlogDetailData {
   };
 }
 
-/* ---------- Legal, sitemap ---------- */
-
 export interface LegalContentData {
   items: { id: string; title: string; paragraphs: string[]; points?: string[] }[];
 }
@@ -758,8 +723,6 @@ export interface LegalContentData {
 export interface SitemapData extends HeadingData {
   groups: { id: string; icon: string; title: string; links: LinkItem[] }[];
 }
-
-/* ---------- Template data (templates.json) ---------- */
 
 export interface Variants<T> {
   variants?: Record<string, T | undefined>;
@@ -809,7 +772,7 @@ export interface CctvSections {
   Stats?: Variants<StatsData>;
   Process?: Variants<ProcessData>;
   Plans?: Variants<PlansData>;
-  WhyChooseUs?: Variants<WhyChooseUsData>;
+  Why?: Variants<WhyData>;
   Projects?: Variants<ProjectsData>;
   Testimonials?: Variants<TestimonialsData>;
   Faq?: Variants<FaqData>;
@@ -822,7 +785,7 @@ export interface CctvSections {
   ServiceOverview?: Variants<ServiceOverviewData>;
   Checklist?: Variants<ChecklistData>;
   BeforeAfter?: Variants<BeforeAfterData>;
-  RelatedServices?: Variants<HeadingData>;
+  RelatedServices?: Variants<RelatedServicesData>;
   VisitSteps?: Variants<VisitStepsData>;
   Industries?: Variants<IndustriesData>;
   ProjectDetail?: Variants<ProjectDetailData>;
@@ -848,364 +811,25 @@ export interface CctvSections {
   NotFound?: Variants<NotFoundData>;
 }
 
+export interface TemplateComponent {
+  key: string;
+  component: string;
+}
+
 export interface SentrovaTemplateData {
   common: CommonData;
   categories: {
     CctvMaintenance: {
       sections: CctvSections;
+      templateComponents: {
+        [template: string]: {
+          shared: Record<string, string>;
+          pages: Record<string, { components: TemplateComponent[] }>;
+        };
+      };
     };
   };
-  /** which sections, in order, each page is built from */
-  templateComponents: Record<string, string[]>;
 }
-
-/* ---------- Component props ---------- */
 
 export type SectionTone = "main" | "tint" | "dark";
 
-export interface HeaderProps {
-  data?: HeaderData;
-  company: CompanyData;
-}
-
-export interface FooterProps {
-  data: FooterData;
-  company: CompanyData;
-  links: LinkItem[];
-}
-
-export interface BreadcrumbProps {
-  data?: BreadcrumbData;
-  globalUI: GlobalUIData;
-}
-
-export interface LogoProps {
-  company: CompanyData;
-  className?: string;
-  /** "light" for the white-letter logo on graphite, "dark" for the dark one on white */
-  tone?: "light" | "dark";
-}
-
-export interface SectionLabelProps {
-  label: string;
-  light?: boolean;
-  center?: boolean;
-}
-
-export interface SectionHeadingProps {
-  label: string;
-  title: string;
-  titleHighlight?: string;
-  text?: string;
-  align?: "left" | "center";
-  /** "light" on graphite bands, "dark" (the default) on white and grey ones */
-  tone?: "light" | "dark";
-  as?: ElementType;
-  className?: string;
-}
-
-export interface StarsProps {
-  count: number;
-  max?: number;
-  className?: string;
-}
-
-export interface ScrollToTopProps {
-  children: ReactNode;
-}
-
-export interface PaginationProps {
-  data: PaginationData;
-  current: number;
-  count: number;
-  onChange: (page: number) => void;
-}
-
-export interface FilterPillsProps {
-  filters: OptionItem[];
-  active: string;
-  label: string;
-  onChoose: (id: string) => void;
-  className?: string;
-}
-
-export interface FormFieldProps {
-  id: string;
-  name: string;
-  field: FieldData;
-  type?: string;
-  options?: string[];
-  rows?: number;
-  autoComplete?: string;
-  optional?: boolean;
-  dark?: boolean;
-  className?: string;
-}
-
-export interface SubmitButtonProps {
-  sending: boolean;
-  text: string;
-  sendingText: string;
-  className?: string;
-}
-
-export interface FormSuccessProps {
-  name: string;
-  title: string;
-  message: string;
-  leaving: boolean;
-  visibleFor: number;
-  onClose: () => void;
-  closeLabel: string;
-  className?: string;
-}
-
-export interface SpinnerProps {
-  className?: string;
-}
-
-export interface CompareSliderProps {
-  firstImage: string;
-  firstImageAlt: string;
-  secondImage: string;
-  secondImageAlt: string;
-  firstLabel: string;
-  secondLabel: string;
-  handleLabel: string;
-  className?: string;
-}
-
-export interface ServiceCardProps {
-  item: ServiceItem;
-  detailsText: string;
-}
-
-export interface ServicesFilterProps {
-  items: ServiceItem[];
-  filters: OptionItem[];
-  filterLabel: string;
-  detailsText: string;
-  pagination?: PaginationData;
-}
-
-export interface ProjectCardProps {
-  item: ProjectItem;
-  detailsText: string;
-}
-
-export interface ProjectsFilterProps {
-  items: ProjectItem[];
-  filters: OptionItem[];
-  filterLabel: string;
-  detailsText: string;
-  pagination?: PaginationData;
-}
-
-export interface BlogCardProps {
-  item: BlogItem;
-  readMoreText: string;
-}
-
-export interface HeroSectionProps {
-  data?: HeroData;
-}
-
-export interface AboutUsProps {
-  data?: AboutUsData;
-  showButton?: boolean;
-}
-
-export interface ServicesProps {
-  data?: ServicesData;
-}
-
-export interface StatsProps {
-  data?: StatsData;
-}
-
-export interface ProcessProps {
-  data?: ProcessData;
-  tone?: SectionTone;
-}
-
-export interface PlansProps {
-  data?: PlansData;
-  tone?: SectionTone;
-}
-
-export interface WhyChooseUsProps {
-  data?: WhyChooseUsData;
-}
-
-export interface ProjectsProps {
-  data?: ProjectsData;
-  tone?: SectionTone;
-}
-
-export interface TestimonialsProps {
-  data?: TestimonialsData;
-}
-
-export interface FaqProps {
-  data?: FaqData;
-  tone?: SectionTone;
-}
-
-export interface BlogsProps {
-  data?: BlogsData;
-  tone?: SectionTone;
-}
-
-export interface CtaProps {
-  data?: CtaData;
-  tone?: SectionTone;
-}
-
-export interface FeaturesProps {
-  data?: FeaturesData;
-  tone?: SectionTone;
-  columns?: 3 | 4;
-}
-
-export interface TimelineProps {
-  data?: TimelineData;
-  tone?: SectionTone;
-}
-
-export interface CertificationsProps {
-  data?: CertificationsData;
-}
-
-export interface TeamProps {
-  data?: TeamData;
-  /** show only the first few members (the about page) */
-  limit?: number;
-  tone?: SectionTone;
-}
-
-export interface ServiceOverviewProps {
-  data?: ServiceOverviewData;
-  /** the service the page is about: its photo and icon */
-  service?: ServiceItem;
-  /** every service, for the sidebar's list */
-  services?: ServiceItem[];
-}
-
-export interface ChecklistProps {
-  data?: ChecklistData;
-  tone?: SectionTone;
-}
-
-export interface BeforeAfterProps {
-  data?: BeforeAfterData;
-  tone?: SectionTone;
-}
-
-export interface RelatedServicesProps {
-  heading?: HeadingData;
-  ids?: string[];
-  services?: ServiceItem[];
-  detailsText: string;
-  tone?: "main" | "tint";
-}
-
-export interface VisitStepsProps {
-  data?: VisitStepsData;
-  tone?: SectionTone;
-}
-
-export interface IndustriesProps {
-  data?: IndustriesData;
-}
-
-export interface ProjectDetailProps {
-  data?: ProjectDetailData;
-}
-
-export interface GalleryProps {
-  data?: GalleryData;
-}
-
-export interface ReviewsProps {
-  data?: ReviewsData;
-}
-
-export interface EnquiryFormProps {
-  data?: EnquiryFormData;
-}
-
-export interface ContactProps {
-  data?: ContactData;
-  form?: EnquiryFormData;
-  company: CompanyData;
-}
-
-export interface OpeningsProps {
-  data?: OpeningsData;
-}
-
-export interface CareerFormProps {
-  data?: CareerFormData;
-}
-
-export interface NewsletterProps {
-  data?: NewsletterData;
-}
-
-export interface QuoteProps {
-  data?: QuoteData;
-  company?: CompanyData;
-}
-
-export interface EmergencyProps {
-  data?: EmergencyData;
-}
-
-export interface AuditProps {
-  data?: AuditData;
-}
-
-export interface BrandsProps {
-  data?: BrandsData;
-}
-
-export interface MonitoringProps {
-  data?: MonitoringData;
-}
-
-export interface AreasProps {
-  data?: AreasData;
-}
-
-export interface SupportChannelsProps {
-  data?: SupportChannelsData;
-}
-
-export interface WarrantyProps {
-  data?: WarrantyData;
-}
-
-export interface BlogGridProps {
-  data?: BlogGridData;
-}
-
-export interface BlogDetailProps {
-  data?: BlogDetailData;
-}
-
-export interface LegalContentProps {
-  data?: LegalContentData;
-}
-
-export interface SitemapProps {
-  data?: SitemapData;
-}
-
-export interface NotFoundProps {
-  data?: NotFoundData;
-}
-
-export interface IconProps {
-  name: string;
-  className?: string;
-}

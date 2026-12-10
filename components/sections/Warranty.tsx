@@ -1,7 +1,11 @@
-import type { WarrantyProps } from "@/types/templates.types";
+import type { WarrantyData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: WarrantyData;
+};
 
 /* All three cards share one build: a title with an icon, five rows of the same height split by hairlines, and a short
    note pinned to the bottom, so the cards line up row for row and end at the same height. */
@@ -18,7 +22,7 @@ const cardNote = "mt-auto pt-4 font-sans text-[0.8rem] leading-[1.6] lg:pt-[2rem
  * work is covered on a graphite card (the work on the left, the period in amber on the right). Phones and tablets: one
  * under another.
  */
-export const Warranty = ({ data }: WarrantyProps) => {
+export const Warranty = ({ data }: Props) => {
   if (!data) return null;
   const lists = [
     { ...data.covered, icon: "PiCheckCircleFill", colour: "text-[var(--color-ok)]", bar: "bg-[var(--color-ok)]" },

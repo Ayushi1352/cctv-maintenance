@@ -1,8 +1,8 @@
 "use client";
 
+import type { CareerFormData } from "@/types/templates.types";
 import Image from "next/image";
 import { useId } from "react";
-import type { CareerFormProps } from "@/types/templates.types";
 import { FormField } from "@/components/ui/FormField";
 import { FormSuccess } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
@@ -11,12 +11,16 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { container, gridOverlay, radius, scrollMargin, sectionSpace } from "@/components/ui/classes";
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
+type Props = {
+  data?: CareerFormData;
+};
+
 /**
  * The job application, on graphite with the monitor grid. From 1024px up the heading, the team photo
  * and the hiring steps on the left; on the right the form on a graphite card with frosted fields: name, e-mail,
  * phone, the role, experience, a link to the CV (optional) and a note, then the amber button. A dummy form.
  */
-export const CareerForm = ({ data }: CareerFormProps) => {
+export const CareerForm = ({ data }: Props) => {
   const id = useId();
   const form = useFormSubmit();
   if (!data) return null;

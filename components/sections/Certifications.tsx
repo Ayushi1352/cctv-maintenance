@@ -1,8 +1,12 @@
+import type { CertificationsData } from "@/types/templates.types";
 import Image from "next/image";
-import type { CertificationsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: CertificationsData;
+};
 
 /**
  * Certifications and standards, on white. From 1024px up the photo on the left (with a graphite
@@ -10,7 +14,7 @@ import { container, radius, sectionSpace } from "@/components/ui/classes";
  * outlined tile with the icon, the title and one line, each on a light grey card. Phones and tablets: the heading, the
  * cards (one column on phones), then the photo.
  */
-export const Certifications = ({ data }: CertificationsProps) => {
+export const Certifications = ({ data }: Props) => {
   if (!data) return null;
 
   return (

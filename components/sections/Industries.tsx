@@ -1,12 +1,16 @@
 "use client";
 
+import type { IndustriesData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import type { IndustriesProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, pillClass, pillRow, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: IndustriesData;
+};
 
 /**
  * The sectors we look after. The heading centred, then from 1024px up a list of sectors on the left (icon, name and a
@@ -14,7 +18,7 @@ import { buttonArrow, buttonClass, buttonSize, container, pillClass, pillRow, ra
  * with a figure on a frosted card, then the title, the text, the usual problems (red marks) beside
  * our answers (green ticks) and the amber button. Phones and tablets show the sectors as a sideways row of pills.
  */
-export const Industries = ({ data }: IndustriesProps) => {
+export const Industries = ({ data }: Props) => {
   const [activeId, setActiveId] = useState(data?.items[0]?.id ?? "");
   if (!data) return null;
   const item = data.items.find((entry) => entry.id === activeId) ?? data.items[0];

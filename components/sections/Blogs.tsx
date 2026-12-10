@@ -1,16 +1,21 @@
+import type { BlogsData, SectionTone } from "@/types/templates.types";
 import Link from "next/link";
-import type { BlogsProps } from "@/types/templates.types";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, container, lightOutlineButtonClass, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: BlogsData;
+  tone?: SectionTone;
+};
 
 /**
  * The latest posts: the heading on the left and the outlined "All articles" button on the right (under it on phones),
  * then three post cards in a row from 1024px up (two on tablets, one on phones; the third hides on tablets so the row
  * stays even).
  */
-export const Blogs = ({ data, tone = "main" }: BlogsProps) => {
+export const Blogs = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,7 +1,8 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Manrope, Sora } from "next/font/google";
 import rawData from "@/data/templates.json";
-import type { LinkItem, SentrovaTemplateData, ThemeFontVariables } from "@/types/templates.types";
+import type { LinkItem, SentrovaTemplateData } from "@/types/templates.types";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -19,10 +20,10 @@ const headerData = sectionData.Header?.variants?.CctvHeader1;
 // Every page the header links to and the footer's extra pages, so the footer's lists can pick theirs by id
 const footerLinks: LinkItem[] = [...(headerData?.navLinks ?? []), ...commonData.Footer.extraLinks];
 
-const fontVariables: ThemeFontVariables = {
+const fontVariables = {
   "--font-primary": commonData.theme.fonts.primary,
   "--font-display": commonData.theme.fonts.display,
-};
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: {

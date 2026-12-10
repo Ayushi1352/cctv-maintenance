@@ -1,9 +1,13 @@
+import type { NotFoundData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { NotFoundProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { buttonArrow, buttonClass, buttonSize, gridOverlay, outlineButtonClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: NotFoundData;
+};
 
 /**
  * The page for a missing address, like a camera that has lost its signal: a grey camera photo under a deep graphite
@@ -11,7 +15,7 @@ import { buttonArrow, buttonClass, buttonSize, gridOverlay, outlineButtonClass }
  * its outline drawn in amber, the label, the title (the highlight in amber), the text, and the amber "Back to Home" and
  * outlined "Contact Us" buttons.
  */
-export const NotFound = ({ data }: NotFoundProps) => {
+export const NotFound = ({ data }: Props) => {
   if (!data) return null;
 
   return (
@@ -29,7 +33,7 @@ export const NotFound = ({ data }: NotFoundProps) => {
         <div className="mt-5 lg:mt-[2.4rem]">
           <SectionLabel label={data.label} light center />
         </div>
-        <h1 className="mt-4 break-words font-display text-[length:clamp(1.7rem,7vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-chalk)] lg:mt-[2rem] lg:text-[3.6rem] lg:leading-[1.2]">
+        <h1 className="mt-4 break-words font-display text-[length:clamp(1.35rem,5.8vw,2.35rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[var(--color-chalk)] [text-wrap:balance] lg:mt-[2rem] lg:text-[3.6rem] lg:leading-[1.2]">
           {data.title} <span className="text-[var(--color-brand)]">{data.titleHighlight}</span>
         </h1>
         <p className="mt-4 max-w-[34rem] font-sans text-base leading-[1.75] text-[var(--color-chalk-70)] lg:mt-[2rem] lg:max-w-[60rem] lg:text-[1.35rem] lg:leading-[2.3rem]">{data.text}</p>

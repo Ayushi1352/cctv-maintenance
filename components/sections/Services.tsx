@@ -1,9 +1,13 @@
+import type { ServicesData } from "@/types/templates.types";
 import Link from "next/link";
-import type { ServicesProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServicesFilter } from "@/components/ui/ServicesFilter";
 import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ServicesData;
+};
 
 /** how many services the home page shows (the services page shows them all) */
 const HOME_COUNT = 8;
@@ -15,7 +19,7 @@ const HOME_COUNT = 8;
  * lines of text and "View details". On hover a card lifts, its border turns amber and its icon tile fills amber.
  * The services page passes filters: a light band with pills over a grid of photo cards (see ServicesFilter).
  */
-export const Services = ({ data }: ServicesProps) => {
+export const Services = ({ data }: Props) => {
   if (!data) return null;
 
   if (data.filters) {

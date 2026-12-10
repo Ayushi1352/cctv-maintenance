@@ -1,12 +1,17 @@
 "use client";
 
+import type { FaqData, SectionTone } from "@/types/templates.types";
 import Link from "next/link";
 import { useState } from "react";
-import type { FaqProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: FaqData;
+  tone?: SectionTone;
+};
 
 /**
  * Questions and answers. From 1024px up the heading and a graphite help card on the left (it stays in view while the
@@ -15,7 +20,7 @@ import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace, 
  * a row of pills over the questions that shows one topic at a time. Phones and tablets: the heading, the questions,
  * then the help card.
  */
-export const Faq = ({ data, tone = "main" }: FaqProps) => {
+export const Faq = ({ data, tone = "main" }: Props) => {
   const [category, setCategory] = useState(data?.categories?.[0]?.id ?? "");
   const [openId, setOpenId] = useState<string | null>(data?.items[0]?.id ?? null);
   if (!data) return null;

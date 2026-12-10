@@ -1,7 +1,12 @@
-import type { ProcessProps } from "@/types/templates.types";
+import type { ProcessData, SectionTone } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: ProcessData;
+  tone?: SectionTone;
+};
 
 /**
  * The steps of a visit, the heading centred. From 1024px up the steps sit side by side (three or four) joined by a
@@ -9,7 +14,7 @@ import { container, radius, sectionSpace, toneClass } from "@/components/ui/clas
  * icon, the title and the text. On hover a card's border turns graphite and its ring fills amber.
  * Tablets show two by two, phones one under another with the dashed line running down the left.
  */
-export const Process = ({ data, tone = "main" }: ProcessProps) => {
+export const Process = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
   const columns = data.steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
 

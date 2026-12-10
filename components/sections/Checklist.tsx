@@ -1,14 +1,19 @@
-import type { ChecklistProps } from "@/types/templates.types";
+import type { ChecklistData, SectionTone } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: ChecklistData;
+  tone?: SectionTone;
+};
 
 /**
  * What a visit checks, part by part: the heading centred, then one card per part of the system (four in a row from
  * 1024px up, two on tablets, one on phones). Each card: a graphite header strip with the part's amber icon, its name and
  * the number of checks, then the checks one per line with a green tick, split by thin lines.
  */
-export const Checklist = ({ data, tone = "tint" }: ChecklistProps) => {
+export const Checklist = ({ data, tone = "tint" }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,10 +1,14 @@
 "use client";
 
+import type { OpeningsData } from "@/types/templates.types";
 import { useState } from "react";
-import type { OpeningsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: OpeningsData;
+};
 
 /**
  * Open roles on the careers page: the heading on the left and the number of open roles on the right, then one white row
@@ -12,7 +16,7 @@ import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace }
  * involves and what we look for, two lists side by side, and the amber "Apply now" link that jumps to the form. One
  * row is open at a time; the open row gets a graphite border.
  */
-export const Openings = ({ data }: OpeningsProps) => {
+export const Openings = ({ data }: Props) => {
   const [openId, setOpenId] = useState<string | null>(data?.items[0]?.id ?? null);
   if (!data) return null;
 

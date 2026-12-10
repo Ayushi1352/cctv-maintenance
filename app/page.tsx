@@ -8,7 +8,7 @@ import { Stats } from "@/components/sections/Stats";
 import { Process } from "@/components/sections/Process";
 import { Plans } from "@/components/sections/Plans";
 import { Projects } from "@/components/sections/Projects";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { Why } from "@/components/sections/Why";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Blogs } from "@/components/sections/Blogs";
 import { Faq } from "@/components/sections/Faq";
@@ -29,7 +29,7 @@ export default function Home() {
       <Process data={sectionData.Process?.variants?.CctvProcess1} tone="tint" />
       <Plans data={sectionData.Plans?.variants?.CctvPlans1} tone="main" />
       <Projects data={sectionData.Projects?.variants?.CctvProjects1} tone="tint" />
-      <WhyChooseUs data={sectionData.WhyChooseUs?.variants?.CctvWhyChooseUs1} />
+      <Why data={sectionData.Why?.variants?.CctvWhy1} />
       <Testimonials data={sectionData.Testimonials?.variants?.CctvTestimonials1} />
       <Blogs data={sectionData.Blogs?.variants?.CctvBlogs1} />
       <Faq data={sectionData.Faq?.variants?.CctvFaq1} tone="tint" />

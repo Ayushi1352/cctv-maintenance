@@ -2,14 +2,24 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { CompareSliderProps } from "@/types/templates.types";
+
+type Props = {
+  firstImage: string;
+  firstImageAlt: string;
+  secondImage: string;
+  secondImageAlt: string;
+  firstLabel: string;
+  secondLabel: string;
+  handleLabel: string;
+  className?: string;
+};
 
 /**
  * Two frames of the same camera on top of each other, split by a line the visitor drags (or moves with the arrow keys:
  * it is a range input stretched over the whole picture). The first frame shows on the left of the line, the second on
  * the right. A round amber handle with two arrows sits on the line; each side has its label on a chip.
  */
-export const CompareSlider = ({ firstImage, firstImageAlt, secondImage, secondImageAlt, firstLabel, secondLabel, handleLabel, className = "" }: CompareSliderProps) => {
+export const CompareSlider = ({ firstImage, firstImageAlt, secondImage, secondImageAlt, firstLabel, secondLabel, handleLabel, className = "" }: Props) => {
   const [position, setPosition] = useState(50);
 
   return (

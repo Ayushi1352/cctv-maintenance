@@ -1,11 +1,19 @@
 "use client";
 
-import type { ServicesFilterProps } from "@/types/templates.types";
+import type { OptionItem, ServiceItem, PaginationData } from "@/types/templates.types";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { Pagination } from "@/components/ui/Pagination";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { useRef } from "react";
 import { usePagedFilter } from "@/components/ui/usePagedFilter";
+
+type Props = {
+  items: ServiceItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+};
 
 /** Cards on one page of the services page: three rows of three from 1024px up */
 const PER_PAGE = 9;
@@ -15,7 +23,7 @@ const PER_PAGE = 9;
  * `categories` hold that pill's id. Three columns from 1024px up, two on tablets, one on phones. With `pagination`,
  * the cards come `PER_PAGE` at a time with the page numbers under them.
  */
-export const ServicesFilter = ({ items, filters, filterLabel, detailsText, pagination }: ServicesFilterProps) => {
+export const ServicesFilter = ({ items, filters, filterLabel, detailsText, pagination }: Props) => {
   const top = useRef<HTMLDivElement>(null);
   const list = usePagedFilter(items, filters[0]?.id ?? "", (item, active) => item.categories.includes(active), top, pagination ? PER_PAGE : undefined);
 

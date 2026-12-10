@@ -1,7 +1,13 @@
-import type { FeaturesProps } from "@/types/templates.types";
+import type { FeaturesData, SectionTone } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, gridOverlay, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: FeaturesData;
+  tone?: SectionTone;
+  columns?: 3 | 4;
+};
 
 /**
  * A grid of short points with icons (our values, perks, common faults, devices, monitoring features, promises): the
@@ -10,7 +16,7 @@ import { container, gridOverlay, radius, sectionSpace, toneClass } from "@/compo
  * the border turns graphite and the tile fills amber; on graphite the cards are graphite with an amber outline tile.
  * An optional note closes the section, centred under a thin line.
  */
-export const Features = ({ data, tone = "main", columns = 3 }: FeaturesProps) => {
+export const Features = ({ data, tone = "main", columns = 3 }: Props) => {
   if (!data) return null;
   const dark = tone === "dark";
   const grid = columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";

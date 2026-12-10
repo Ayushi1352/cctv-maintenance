@@ -1,17 +1,23 @@
 import Link from "next/link";
-import type { CompanyData, FooterProps } from "@/types/templates.types";
+import type { CompanyData, LinkItem, FooterData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { container, gridOverlay } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 
+type Props = {
+  data: FooterData;
+  company: CompanyData;
+  links: LinkItem[];
+};
+
 /**
  * Graphite, on every page, with the faint monitor grid behind it. Five columns from 1024px up: the logo, the text and
  * round social links; three link lists (picked by id from the header's links, passed in by the layout); and the contact
- * lines with their icons. Tablets show two columns, phones one. A thin line, then the copyright and the small links
- * at the foot.
+ * lines with their icons. Tablets put the three link lists side by side, with the logo and the contact across; phones
+ * put Company and Help side by side. A thin line, then the copyright and the small links at the foot.
  */
-export const Footer = ({ data, company, links }: FooterProps) => {
+export const Footer = ({ data, company, links }: Props) => {
   const contacts = data.contactIds
     .map((id) => company.contactItems.find((item) => item.id === id))
     .filter((item): item is CompanyData["contactItems"][number] => Boolean(item));
@@ -20,8 +26,8 @@ export const Footer = ({ data, company, links }: FooterProps) => {
     <footer className="relative isolate overflow-hidden bg-[var(--color-ink)] text-[var(--color-chalk-70)]">
       <span aria-hidden="true" className={`absolute inset-0 -z-10 ${gridOverlay} [mask-image:linear-gradient(to_bottom,black,transparent_75%)]`} />
       <div className={container}>
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.8fr_1.2fr] lg:gap-[4.4rem] lg:py-[5rem]">
-          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.8fr_1.2fr] lg:gap-[4.4rem] lg:py-[5rem]">
+          <div className="col-span-2 min-w-0 max-sm:order-1 sm:col-span-3 lg:col-span-1">
             <Link href="/" aria-label={company.logoAlt} className="inline-block">
               <Logo company={company} className="text-[0.95rem] lg:text-[1.5rem]" />
             </Link>
@@ -42,27 +48,38 @@ export const Footer = ({ data, company, links }: FooterProps) => {
             </ul>
           </div>
 
-          {data.linkGroups.map((group) => (
-            <div key={group.id} className="min-w-0">
-              <p className="font-display text-[1.05rem] font-semibold text-[var(--color-chalk)] lg:text-[1.6rem]">{group.title}</p>
-              <ul className="mt-4 space-y-3 lg:mt-[2.2rem] lg:space-y-[1.3rem]">
-                {group.linkIds.map((id) => {
-                  const link = links.find((item) => item.id === id);
-                  if (!link) return null;
-                  return (
-                    <li key={id}>
-                      <Link href={link.url} className="group inline-flex items-center gap-2 font-sans text-[0.93rem] transition-colors hover:text-[var(--color-brand)] lg:gap-[0.8rem] lg:text-[1.2rem]">
-                        <span aria-hidden="true" className="h-px w-0 bg-[var(--color-brand)] transition-[width] duration-300 group-hover:w-3 lg:group-hover:w-[1.2rem]" />
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+          {/* phones and from 1024px up the lists are cells of the grid; tablets: one row, the same space between them */}
+          <div className="contents sm:col-span-3 sm:flex sm:justify-between sm:gap-6 lg:contents">
+            {data.linkGroups.map((group) => {
+              const mobileLayout =
+                group.id === "company"
+                  ? "max-sm:order-2"
+                  : group.id === "help"
+                    ? "max-sm:order-3"
+                    : "col-span-2 sm:col-span-1 max-sm:order-4";
+              return (
+                <div key={group.id} className={`min-w-0 ${mobileLayout}`}>
+                  <p className="font-display text-[1.05rem] font-semibold text-[var(--color-chalk)] lg:text-[1.6rem]">{group.title}</p>
+                  <ul className="mt-4 space-y-3 lg:mt-[2.2rem] lg:space-y-[1.3rem]">
+                    {group.linkIds.map((id) => {
+                      const link = links.find((item) => item.id === id);
+                      if (!link) return null;
+                      return (
+                        <li key={id}>
+                          <Link href={link.url} className="group inline-flex items-center gap-2 font-sans text-[0.93rem] transition-colors hover:text-[var(--color-brand)] lg:gap-[0.8rem] lg:text-[1.2rem]">
+                            <span aria-hidden="true" className="h-px w-0 bg-[var(--color-brand)] transition-[width] duration-300 group-hover:w-3 lg:group-hover:w-[1.2rem]" />
+                            {link.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
 
-          <div className="min-w-0">
+          <div className="col-span-2 min-w-0 max-sm:order-5 sm:col-span-3 lg:col-span-1">
             <p className="font-display text-[1.05rem] font-semibold text-[var(--color-chalk)] lg:text-[1.6rem]">{data.contactTitle}</p>
             <ul className="mt-4 space-y-4 lg:mt-[2.2rem] lg:space-y-[2rem]">
               {contacts.map((item) => {

@@ -33,7 +33,7 @@ export default async function ServiceDetailsPage({ params }: PageProps<"/service
     <main className="flex-1">
       <Breadcrumb data={commonData.serviceDetailBreadcrumb} globalUI={commonData.globalUI} />
       <ServiceOverview data={sectionData.ServiceOverview?.variants?.CctvServiceOverview1} service={services[0]} services={services} />
-      <RelatedServices heading={sectionData.RelatedServices?.variants?.CctvRelatedServices1} ids={["dvr-nvr-servicing", "lens-cleaning", "network-poe"]} services={services} detailsText={servicesData?.detailsText ?? ""} tone="tint" />
+      <RelatedServices data={sectionData.RelatedServices?.variants?.CctvRelatedServices1} services={services} detailsText={servicesData?.detailsText ?? ""} tone="tint" />
       <Cta data={sectionData.Cta?.variants?.CctvCta1} />
     </main>
   );

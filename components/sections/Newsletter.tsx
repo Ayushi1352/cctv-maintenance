@@ -1,7 +1,7 @@
 "use client";
 
+import type { NewsletterData } from "@/types/templates.types";
 import { useId } from "react";
-import type { NewsletterProps } from "@/types/templates.types";
 import { FormSuccess } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,12 +10,16 @@ import { container, darkFieldClass, gridOverlay, radius, sectionSpace } from "@/
 
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
+type Props = {
+  data?: NewsletterData;
+};
+
 /**
  * The newsletter, a graphite card on white with the monitor grid: from 1024px up the heading on the left and on the
  * right the e-mail field with the amber button beside it and a small privacy line under them. Phones: one column, the
  * button under the field. A dummy form.
  */
-export const Newsletter = ({ data }: NewsletterProps) => {
+export const Newsletter = ({ data }: Props) => {
   const id = useId();
   const form = useFormSubmit();
   if (!data) return null;

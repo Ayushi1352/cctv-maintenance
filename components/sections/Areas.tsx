@@ -1,14 +1,18 @@
-import type { AreasProps } from "@/types/templates.types";
+import type { AreasData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: AreasData;
+};
 
 /**
  * Where we work. From 1024px up the heading and the regions on the left: each region a white card with its amber icon,
  * name, response time chip and its cities as small outlined chips. On the right the map, with the three headline
  * figures on a graphite strip under it. Phones and tablets: the heading, the regions (two on tablets), then the map.
  */
-export const Areas = ({ data }: AreasProps) => {
+export const Areas = ({ data }: Props) => {
   if (!data) return null;
 
   return (

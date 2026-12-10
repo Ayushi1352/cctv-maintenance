@@ -1,15 +1,19 @@
+import type { SitemapData } from "@/types/templates.types";
 import Link from "next/link";
-import type { SitemapProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cardClass, container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: SitemapData;
+};
 
 /**
  * Every page of the site in one place, on light grey: the heading, then one white card per group (main pages, services,
  * company, help & legal) in four columns from 1024px up, two on tablets, one on phones. Each card has an amber icon ring,
  * the group's title and its pages as links with a small arrow that slides on hover.
  */
-export const Sitemap = ({ data }: SitemapProps) => {
+export const Sitemap = ({ data }: Props) => {
   if (!data) return null;
 
   return (

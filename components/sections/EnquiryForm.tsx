@@ -1,18 +1,22 @@
 "use client";
 
+import type { EnquiryFormData } from "@/types/templates.types";
 import { useId } from "react";
-import type { EnquiryFormProps } from "@/types/templates.types";
 import { FormField } from "@/components/ui/FormField";
 import { FormSuccess } from "@/components/ui/FormSuccess";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
+
+type Props = {
+  data?: EnquiryFormData;
+};
 
 /**
  * The contact form: name and e-mail side by side, phone and service side by side (one column on phones), a message box
  * and the amber "Send message" button. It is a dummy: it shows a sending state, clears itself and shows the thank-you
  * card above the fields, which closes itself after a few seconds.
  */
-export const EnquiryForm = ({ data }: EnquiryFormProps) => {
+export const EnquiryForm = ({ data }: Props) => {
   const id = useId();
   const form = useFormSubmit();
   if (!data) return null;

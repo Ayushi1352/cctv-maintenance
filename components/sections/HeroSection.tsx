@@ -1,13 +1,17 @@
 "use client";
 
+import type { HeroData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { HeroSectionProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, outlineButtonClass } from "@/components/ui/classes";
 import { prefersReducedMotion } from "@/components/ui/motion";
 import { fill } from "@/components/ui/text";
+
+type Props = {
+  data?: HeroData;
+};
 
 /** how long each slide stays before the next one fades in */
 const SLIDE_TIME = 3000;
@@ -20,7 +24,7 @@ const SLIDE_TIME = 3000;
  * the banner).
  * At the foot: the slide number ("01 / 03") with small bars to pick a slide, and round previous / next buttons.
  */
-export const HeroSection = ({ data }: HeroSectionProps) => {
+export const HeroSection = ({ data }: Props) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = data?.slides.length ?? 0;
@@ -55,12 +59,12 @@ export const HeroSection = ({ data }: HeroSectionProps) => {
       <span aria-hidden="true" className={`absolute inset-0 -z-10 ${gridOverlay}`} />
 
       <div className={`${container} relative flex min-h-[36rem] flex-col justify-end pb-5 pt-28 sm:min-h-[40rem] lg:min-h-[68rem] lg:pb-[2.8rem] lg:pt-[15.5rem]`}>
-        <div key={slide.id} aria-live="polite" className="min-w-0 max-w-[38rem] transition-[opacity,transform] duration-700 starting:translate-y-4 starting:opacity-0 lg:max-w-[74rem]">
+        <div key={slide.id} aria-live="polite" className="min-w-0 max-w-[44rem] transition-[opacity,transform] duration-700 starting:translate-y-4 starting:opacity-0 lg:max-w-[74rem]">
           <p className="flex items-center gap-2.5 font-sans text-[0.75rem] font-bold uppercase tracking-[0.16em] text-[var(--color-brand)] lg:gap-[1rem] lg:text-[1.05rem]">
             <span aria-hidden="true" className="h-[2px] w-6 bg-[var(--color-brand)] lg:w-[3rem]" />
             {data.label}
           </p>
-          <h1 className="mt-3 break-words font-display text-[length:clamp(1.9rem,8vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--color-white)] md:text-[3.2rem] lg:mt-[1.6rem] lg:text-[5.6rem] lg:leading-[1.08]">
+          <h1 className="mt-3 break-words font-display text-[length:clamp(1.38rem,6.1vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--color-white)] md:text-[2.75rem] lg:mt-[1.6rem] lg:text-[5.6rem] lg:leading-[1.08]">
             {slide.title}
             <span className="block text-[var(--color-brand)]">{slide.titleHighlight}</span>
           </h1>

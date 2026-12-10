@@ -1,12 +1,25 @@
-import type { FormFieldProps } from "@/types/templates.types";
+import type { FieldData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { darkFieldClass, fieldClass, fieldLabel } from "@/components/ui/classes";
+
+type Props = {
+  id: string;
+  name: string;
+  field: FieldData;
+  type?: string;
+  options?: string[];
+  rows?: number;
+  autoComplete?: string;
+  optional?: boolean;
+  dark?: boolean;
+  className?: string;
+};
 
 /**
  * One labelled form field: a text box (any input type), a list of options (with a caret) or a message box. `dark`
  * uses the frosted field for graphite cards. Every field is required unless `optional` is set.
  */
-export const FormField = ({ id, name, field, type = "text", options, rows, autoComplete, optional = false, dark = false, className = "" }: FormFieldProps) => {
+export const FormField = ({ id, name, field, type = "text", options, rows, autoComplete, optional = false, dark = false, className = "" }: Props) => {
   const inputClass = dark ? darkFieldClass : fieldClass;
   const labelClass = dark ? fieldLabel.replace("text-[var(--color-ink)]", "text-[var(--color-chalk)]") : fieldLabel;
 

@@ -1,12 +1,17 @@
 "use client";
 
+import type { PlansData, SectionTone } from "@/types/templates.types";
 import Link from "next/link";
 import { useState } from "react";
-import type { PlansProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, darkButtonClass, radius, sectionSpace, toneClass } from "@/components/ui/classes";
 import { formatNumber } from "@/components/ui/text";
+
+type Props = {
+  data?: PlansData;
+  tone?: SectionTone;
+};
 
 /**
  * The AMC plans. The heading on the left and, from 1024px up, the switch between monthly and yearly prices on the right
@@ -16,7 +21,7 @@ import { formatNumber } from "@/components/ui/text";
  * with light words, an amber ribbon on top, amber price and an amber button. Phones and tablets: the cards one under
  * another.
  */
-export const Plans = ({ data, tone = "tint" }: PlansProps) => {
+export const Plans = ({ data, tone = "tint" }: Props) => {
   const [yearly, setYearly] = useState(false);
   if (!data) return null;
 

@@ -1,15 +1,20 @@
+import type { ServiceItem } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceCardProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { radius } from "@/components/ui/classes";
+
+type Props = {
+  item: ServiceItem;
+  detailsText: string;
+};
 
 /**
  * A service as a white card: the photo on top (4:3), the service's icon on
  * an amber tile overlapping the photo's lower edge, then the title, two lines of text and "View details" with an arrow.
  * On hover the card lifts, its border turns graphite and the photo zooms in slowly. The whole card is one link.
  */
-export const ServiceCard = ({ item, detailsText }: ServiceCardProps) => (
+export const ServiceCard = ({ item, detailsText }: Props) => (
   <Link
     href={item.url}
     className={`group flex h-full min-w-0 flex-col overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[var(--color-ink)] hover:shadow-[0_1.4rem_3rem_var(--color-shadow)] lg:border-[0.0625rem] ${radius}`}

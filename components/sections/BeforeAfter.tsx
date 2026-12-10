@@ -1,15 +1,20 @@
-import type { BeforeAfterProps } from "@/types/templates.types";
+import type { BeforeAfterData, SectionTone } from "@/types/templates.types";
 import { CompareSlider } from "@/components/ui/CompareSlider";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: BeforeAfterData;
+  tone?: SectionTone;
+};
 
 /**
  * The same camera before and after a service visit, side by side. From 1024px up the heading and the results as three
  * rows (an amber icon, the figure and its label) on the left; on the right the two frames on top of each other with a
  * line to drag (see CompareSlider). Phones and tablets: the heading and the results, then the frames.
  */
-export const BeforeAfter = ({ data, tone = "main" }: BeforeAfterProps) => {
+export const BeforeAfter = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (

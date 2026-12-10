@@ -1,8 +1,8 @@
 "use client";
 
+import type { GalleryData } from "@/types/templates.types";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
-import type { GalleryProps } from "@/types/templates.types";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { Icon } from "@/components/ui/Icon";
 import { Pagination } from "@/components/ui/Pagination";
@@ -10,6 +10,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
 import { usePagedFilter } from "@/components/ui/usePagedFilter";
+
+type Props = {
+  data?: GalleryData;
+};
 
 /** Photos on one page: three rows of three from 1024px up */
 const PER_PAGE = 9;
@@ -20,7 +24,7 @@ const PER_PAGE = 9;
  * an expand icon. A tap opens the photo large over a dark backdrop with its title, a counter ("3 / 12") and round
  * previous / next / close buttons (the arrow keys and Escape work too).
  */
-export const Gallery = ({ data }: GalleryProps) => {
+export const Gallery = ({ data }: Props) => {
   const top = useRef<HTMLDivElement>(null);
   const list = usePagedFilter(data?.items ?? [], data?.filters[0]?.id ?? "", (item, active) => item.category === active, top, PER_PAGE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -78,7 +82,7 @@ export const Gallery = ({ data }: GalleryProps) => {
       </div>
 
       {open && openIndex !== null && (
-        <div role="dialog" aria-modal="true" aria-label={open.title} className="fixed inset-0 z-50 flex flex-col bg-[rgba(8,11,16,0.94)] p-4 transition-opacity duration-300 starting:opacity-0 lg:p-[4rem]">
+        <div role="dialog" aria-modal="true" aria-label={open.title} className="fixed inset-0 z-50 flex flex-col bg-[var(--color-ink-deep-94)] p-4 transition-opacity duration-300 starting:opacity-0 lg:p-[4rem]">
           <div className="flex items-center justify-between gap-4 text-[var(--color-chalk)]">
             <p className="min-w-0 truncate font-display text-[1rem] font-semibold lg:text-[1.7rem]">
               <span className="mr-3 font-sans text-[0.8rem] text-[var(--color-brand)] lg:mr-[1.2rem] lg:text-[1.15rem]">{fill(data.counterLabel, { current: openIndex + 1, total: shown.length })}</span>

@@ -1,18 +1,25 @@
+import type { TeamData, SectionTone } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { TeamProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, container, lightOutlineButtonClass, radius, sectionSpace, toneClass } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 
+type Props = {
+  data?: TeamData;
+  /** show only the first few members (the about page) */
+  limit?: number;
+  tone?: SectionTone;
+};
+
 /**
- * The team: the heading centred, then portrait cards (4:5) four in a row from 1024px up, two on tablets and phones.
+ * The team: the heading centred, then portrait cards (4:5) four in a row from 1024px up, two on tablets and one on phones.
  * Each photo fades to graphite at its foot with the name and role on it; on hover the photo zooms in and round social
  * links rise up at its right edge (always shown on touch screens). `limit` shows the first few (the About page), with
  * the outlined "Meet the team" button under them.
  */
-export const Team = ({ data, limit, tone = "main" }: TeamProps) => {
+export const Team = ({ data, limit, tone = "main" }: Props) => {
   if (!data) return null;
   const items = limit ? data.items.slice(0, limit) : data.items;
 
@@ -20,11 +27,11 @@ export const Team = ({ data, limit, tone = "main" }: TeamProps) => {
     <section className={`${toneClass(tone)} ${sectionSpace}`}>
       <div className={container}>
         <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} align="center" />
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-[4.4rem] lg:grid-cols-4 lg:gap-[2.4rem]">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-[4.4rem] lg:grid-cols-4 lg:gap-[2.4rem]">
           {items.map((member, index) => (
             <li key={member.id} data-reveal data-reveal-delay={(index % 4) * 90} className={`group relative aspect-[4/5] min-w-0 overflow-hidden bg-[var(--color-ink)] ${radius}`}>
-              <Image src={member.image} alt={member.imageAlt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
-              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[rgba(8,11,16,0.92)] via-[rgba(8,11,16,0.1)] to-transparent" />
+              <Image src={member.image} alt={member.imageAlt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-deep-92)] via-[var(--color-ink-deep-10)] to-transparent" />
               <ul className="absolute right-2 top-2 flex flex-col gap-1.5 transition-[opacity,transform] duration-300 lg:right-[1.6rem] lg:top-[1.6rem] lg:translate-x-[1rem] lg:gap-[0.8rem] lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
                 {member.socials.map((social) => (
                   <li key={social.id}>

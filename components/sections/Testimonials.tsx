@@ -1,13 +1,17 @@
 "use client";
 
+import type { TestimonialsData } from "@/types/templates.types";
 import Image from "next/image";
 import { useState } from "react";
-import type { TestimonialsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
 import { container, gridOverlay, radius } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
+
+type Props = {
+  data?: TestimonialsData;
+};
 
 /**
  * Reviews on a graphite band with the monitor grid. From 1024px up the heading, the average rating (a large figure, the
@@ -16,7 +20,7 @@ import { fill } from "@/components/ui/text";
  * the stars and the service on a chip, then the client's name and role, and round previous / next buttons.
  * Phones and tablets: the heading and rating, the card, then the photos.
  */
-export const Testimonials = ({ data }: TestimonialsProps) => {
+export const Testimonials = ({ data }: Props) => {
   const [index, setIndex] = useState(0);
   if (!data) return null;
 

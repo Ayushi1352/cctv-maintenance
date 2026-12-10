@@ -1,16 +1,22 @@
-import type { ContactProps } from "@/types/templates.types";
+import type { CompanyData, EnquiryFormData, ContactData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, scrollMargin, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 
+type Props = {
+  data?: ContactData;
+  form?: EnquiryFormData;
+  company: CompanyData;
+};
+
 /**
  * The contact page, on white. From 1024px up a graphite panel on the left with the heading, every way to reach us
  * (amber icon rings; the ones with a link turn amber on hover) and the opening hours under a thin line; on the right
  * the form in a white card. Under both, the map across the full width. Phones and tablets: the panel, the form, the map.
  */
-export const Contact = ({ data, form, company }: ContactProps) => {
+export const Contact = ({ data, form, company }: Props) => {
   if (!data) return null;
   const contacts = company.contactItems.filter((item) => item.id !== "hours");
   const hours = company.contactItems.find((item) => item.id === "hours");

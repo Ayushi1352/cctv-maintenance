@@ -1,9 +1,13 @@
+import type { ProjectDetailData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { ProjectDetailProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ProjectDetailData;
+};
 
 /**
  * One project, on white. The wide photo first (21:9 from 1024px up, 4:3 on phones).
@@ -12,7 +16,7 @@ import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace }
  * with an amber bar) and a graphite facts card on the right that stays in view: each fact with its icon, label and
  * value, then the amber button. Phones and tablets: the story, then the facts.
  */
-export const ProjectDetail = ({ data }: ProjectDetailProps) => {
+export const ProjectDetail = ({ data }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,7 +1,11 @@
-import type { BrandsProps } from "@/types/templates.types";
+import type { BrandsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: BrandsData;
+};
 
 /**
  * The brands we service: the heading centred, then one tile per brand (four in a row from 1024px up, three on tablets,
@@ -9,7 +13,7 @@ import { container, radius, sectionSpace } from "@/components/ui/classes";
  * a green "Spares in stock" or grey "Spares on order" line. On hover a tile's border turns graphite and an amber bar
  * grows along its top. The disclaimer closes the section.
  */
-export const Brands = ({ data }: BrandsProps) => {
+export const Brands = ({ data }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,13 +1,18 @@
-import type { TimelineProps } from "@/types/templates.types";
+import type { TimelineData, SectionTone } from "@/types/templates.types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: TimelineData;
+  tone?: SectionTone;
+};
 
 /**
  * Our story, the heading centred. From 1024px up the milestones run left to right along a thin line: an amber dot in a
  * ring on the line, the year in large figures, the title and the text; the last milestone's dot is filled graphite
  * ("today"). Phones and tablets: the line runs down the left with the milestones beside it.
  */
-export const Timeline = ({ data, tone = "tint" }: TimelineProps) => {
+export const Timeline = ({ data, tone = "tint" }: Props) => {
   if (!data) return null;
   const last = data.items.length - 1;
 

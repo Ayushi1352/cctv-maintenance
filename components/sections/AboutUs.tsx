@@ -1,9 +1,14 @@
+import type { AboutUsData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { AboutUsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, radius, scrollMargin } from "@/components/ui/classes";
+
+type Props = {
+  data?: AboutUsData;
+  showButton?: boolean;
+};
 
 /**
  * On white. From 1024px up the photos on the left and the words on the right.
@@ -13,7 +18,7 @@ import { buttonArrow, buttonClass, buttonSize, container, radius, scrollMargin }
  * button beside the founder's name and role (the About page itself leaves out the button, which leads to it).
  * Phones and tablets: the photos first, then the words; one column of features on phones.
  */
-export const AboutUs = ({ data, showButton = true }: AboutUsProps) => {
+export const AboutUs = ({ data, showButton = true }: Props) => {
   if (!data) return null;
 
   return (
@@ -21,14 +26,14 @@ export const AboutUs = ({ data, showButton = true }: AboutUsProps) => {
       <div className={`${container} grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-[6rem]`}>
         <div data-reveal className="relative mx-auto w-full max-w-[34rem] pb-10 pr-8 sm:max-w-[40rem] lg:max-w-none lg:pb-[4.5rem] lg:pr-[7.5rem]">
           <div className={`relative aspect-[5/4.2] overflow-hidden ${radius}`}>
-            <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40rem, 90vw" className="object-cover" />
+            <Image src={data.primaryImage} alt={data.primaryImageAlt} fill sizes="(min-width: 1024px) 36vw, (min-width: 640px) 40rem, 90vw" className="object-cover" />
           </div>
           <div className={`absolute bottom-0 right-0 aspect-[4/3] w-[46%] overflow-hidden border-[6px] border-[var(--color-bg-main)] lg:border-[0.8rem] ${radius}`}>
             <Image src={data.secondaryImage} alt={data.secondaryImageAlt} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
           </div>
           <div className={`absolute right-0 top-4 flex w-28 flex-col bg-[var(--color-ink)] p-3 sm:w-32 lg:top-[2.4rem] lg:w-[15rem] lg:p-[2rem] ${radius}`}>
-            <span className="font-display text-[2rem] font-bold leading-none text-[var(--color-brand)] sm:text-[2.4rem] lg:text-[4.4rem]">{data.experience.value}</span>
-            <span className="mt-1.5 font-sans text-[0.68rem] font-semibold uppercase leading-tight tracking-[0.1em] text-[var(--color-chalk-70)] lg:mt-[0.8rem] lg:text-[1rem]">{data.experience.label}</span>
+            <span className="font-display text-[2rem] font-bold leading-none text-[var(--color-brand)] sm:text-[2.4rem] lg:text-[4.4rem]">{data.badge.value}</span>
+            <span className="mt-1.5 font-sans text-[0.68rem] font-semibold uppercase leading-tight tracking-[0.1em] text-[var(--color-chalk-70)] lg:mt-[0.8rem] lg:text-[1rem]">{data.badge.label}</span>
           </div>
         </div>
 

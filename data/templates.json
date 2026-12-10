@@ -152,11 +152,6 @@
           "url": "/services/service-details"
         },
         {
-          "id": "quote",
-          "label": "Get a Quote",
-          "url": "/get-a-quote"
-        },
-        {
           "id": "support",
           "label": "Support",
           "url": "/support"
@@ -165,21 +160,6 @@
           "id": "warranty",
           "label": "Warranty",
           "url": "/warranty"
-        },
-        {
-          "id": "privacy",
-          "label": "Privacy Policy",
-          "url": "/privacy-policy"
-        },
-        {
-          "id": "terms",
-          "label": "Terms & Conditions",
-          "url": "/terms-and-conditions"
-        },
-        {
-          "id": "cookies",
-          "label": "Cookie Policy",
-          "url": "/cookie-policy"
         },
         {
           "id": "sitemap",
@@ -907,11 +887,11 @@
               "title": "Specialists in keeping CCTV",
               "titleHighlight": "running 24/7",
               "text": "Cameras are only useful if they record when something happens. Sentrova was built to make sure they do. Our engineers clean, test, repair and upgrade security systems of every size, and back them with clear reports and fast response.",
-              "image": "/images/about/engineer-at-panel.webp",
-              "imageAlt": "An engineer working at a network panel",
+              "primaryImage": "/images/about/engineer-at-panel.webp",
+              "primaryImageAlt": "An engineer working at a network panel",
               "secondaryImage": "/images/common/visit-technician.webp",
               "secondaryImageAlt": "A technician servicing a security camera",
-              "experience": {
+              "badge": {
                 "value": "12+",
                 "label": "Years of CCTV care"
               },
@@ -1384,9 +1364,9 @@
             }
           }
         },
-        "WhyChooseUs": {
+        "Why": {
           "variants": {
-            "CctvWhyChooseUs1": {
+            "CctvWhy1": {
               "label": "Why Choose Us",
               "title": "Engineers who treat your cameras like",
               "titleHighlight": "their own",
@@ -2577,7 +2557,12 @@
               "label": "Related Services",
               "title": "Services that go well",
               "titleHighlight": "with this one",
-              "text": "Often booked together on the same visit."
+              "text": "Often booked together on the same visit.",
+              "serviceIds": [
+                "dvr-nvr-servicing",
+                "lens-cleaning",
+                "network-poe"
+              ]
             }
           }
         },
@@ -4670,176 +4655,465 @@
             }
           }
         }
+      },
+      "templateComponents": {
+        "template-1": {
+          "shared": {
+            "Header": "CctvHeader1",
+            "Footer": "common.Footer"
+          },
+          "pages": {
+            "home": {
+              "components": [
+                {
+                  "key": "Hero",
+                  "component": "CctvHero1"
+                },
+                {
+                  "key": "AboutUs",
+                  "component": "CctvAboutUs1"
+                },
+                {
+                  "key": "Services",
+                  "component": "CctvServices1"
+                },
+                {
+                  "key": "BeforeAfter",
+                  "component": "CctvBeforeAfter1"
+                },
+                {
+                  "key": "Stats",
+                  "component": "CctvStats1"
+                },
+                {
+                  "key": "Process",
+                  "component": "CctvProcess1"
+                },
+                {
+                  "key": "Plans",
+                  "component": "CctvPlans1"
+                },
+                {
+                  "key": "Projects",
+                  "component": "CctvProjects1"
+                },
+                {
+                  "key": "Why",
+                  "component": "CctvWhy1"
+                },
+                {
+                  "key": "Testimonials",
+                  "component": "CctvTestimonials1"
+                },
+                {
+                  "key": "Blogs",
+                  "component": "CctvBlogs1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "CctvFaq1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "about-us": {
+              "components": [
+                {
+                  "key": "AboutUs",
+                  "component": "CctvAboutUs1"
+                },
+                {
+                  "key": "Stats",
+                  "component": "CctvStats1"
+                },
+                {
+                  "key": "Features",
+                  "component": "CctvFeatures1"
+                },
+                {
+                  "key": "Certifications",
+                  "component": "CctvCertifications1"
+                },
+                {
+                  "key": "Timeline",
+                  "component": "CctvTimeline1"
+                },
+                {
+                  "key": "Team",
+                  "component": "CctvTeam1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "services": {
+              "components": [
+                {
+                  "key": "Services",
+                  "component": "CctvServices2"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "services/[slug]": {
+              "components": [
+                {
+                  "key": "ServiceOverview",
+                  "component": "CctvServiceOverview1"
+                },
+                {
+                  "key": "RelatedServices",
+                  "component": "CctvRelatedServices1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "maintenance-plans": {
+              "components": [
+                {
+                  "key": "Plans",
+                  "component": "CctvPlans1"
+                },
+                {
+                  "key": "Warranty",
+                  "component": "CctvWarranty1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "how-it-works": {
+              "components": [
+                {
+                  "key": "Process",
+                  "component": "CctvProcess1"
+                },
+                {
+                  "key": "VisitSteps",
+                  "component": "CctvVisitSteps1"
+                },
+                {
+                  "key": "Checklist",
+                  "component": "CctvChecklist1"
+                },
+                {
+                  "key": "Stats",
+                  "component": "CctvStats1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "industries": {
+              "components": [
+                {
+                  "key": "Industries",
+                  "component": "CctvIndustries1"
+                },
+                {
+                  "key": "Projects",
+                  "component": "CctvProjects1"
+                },
+                {
+                  "key": "Testimonials",
+                  "component": "CctvTestimonials1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "projects": {
+              "components": [
+                {
+                  "key": "Projects",
+                  "component": "CctvProjects2"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "projects/[slug]": {
+              "components": [
+                {
+                  "key": "ProjectDetail",
+                  "component": "CctvProjectDetail1"
+                },
+                {
+                  "key": "Projects",
+                  "component": "CctvProjects3"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "gallery": {
+              "components": [
+                {
+                  "key": "Gallery",
+                  "component": "CctvGallery1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "team": {
+              "components": [
+                {
+                  "key": "Team",
+                  "component": "CctvTeam1"
+                }
+              ]
+            },
+            "careers": {
+              "components": [
+                {
+                  "key": "Features",
+                  "component": "CctvFeatures3"
+                },
+                {
+                  "key": "Openings",
+                  "component": "CctvOpenings1"
+                },
+                {
+                  "key": "CareerForm",
+                  "component": "CctvCareerForm1"
+                }
+              ]
+            },
+            "testimonials": {
+              "components": [
+                {
+                  "key": "Reviews",
+                  "component": "CctvReviews1"
+                }
+              ]
+            },
+            "faq": {
+              "components": [
+                {
+                  "key": "Faq",
+                  "component": "CctvFaq2"
+                }
+              ]
+            },
+            "blog": {
+              "components": [
+                {
+                  "key": "BlogGrid",
+                  "component": "CctvBlogGrid1"
+                },
+                {
+                  "key": "Newsletter",
+                  "component": "CctvNewsletter1"
+                }
+              ]
+            },
+            "blog/[slug]": {
+              "components": [
+                {
+                  "key": "BlogDetail",
+                  "component": "CctvBlogDetail1"
+                },
+                {
+                  "key": "Blogs",
+                  "component": "CctvBlogs2"
+                }
+              ]
+            },
+            "contact-us": {
+              "components": [
+                {
+                  "key": "Contact",
+                  "component": "CctvContact1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "CctvFaq1"
+                }
+              ]
+            },
+            "emergency-repair": {
+              "components": [
+                {
+                  "key": "Features",
+                  "component": "CctvFeatures5"
+                },
+                {
+                  "key": "Emergency",
+                  "component": "CctvEmergency1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "CctvFaq1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "security-audit": {
+              "components": [
+                {
+                  "key": "Audit",
+                  "component": "CctvAudit1"
+                },
+                {
+                  "key": "Checklist",
+                  "component": "CctvChecklist1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "brands-we-service": {
+              "components": [
+                {
+                  "key": "Brands",
+                  "component": "CctvBrands1"
+                },
+                {
+                  "key": "Stats",
+                  "component": "CctvStats1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "remote-monitoring": {
+              "components": [
+                {
+                  "key": "Features",
+                  "component": "CctvFeatures4"
+                },
+                {
+                  "key": "Monitoring",
+                  "component": "CctvMonitoring1"
+                },
+                {
+                  "key": "Plans",
+                  "component": "CctvPlans1"
+                },
+                {
+                  "key": "Cta",
+                  "component": "CctvCta1"
+                }
+              ]
+            },
+            "service-areas": {
+              "components": [
+                {
+                  "key": "Areas",
+                  "component": "CctvAreas1"
+                }
+              ]
+            },
+            "get-a-quote": {
+              "components": [
+                {
+                  "key": "Quote",
+                  "component": "CctvQuote1"
+                },
+                {
+                  "key": "Process",
+                  "component": "CctvProcess1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "CctvFaq1"
+                }
+              ]
+            },
+            "support": {
+              "components": [
+                {
+                  "key": "SupportChannels",
+                  "component": "CctvSupportChannels1"
+                }
+              ]
+            },
+            "warranty": {
+              "components": [
+                {
+                  "key": "Warranty",
+                  "component": "CctvWarranty1"
+                },
+                {
+                  "key": "Certifications",
+                  "component": "CctvCertifications1"
+                }
+              ]
+            },
+            "privacy-policy": {
+              "components": [
+                {
+                  "key": "LegalContent",
+                  "component": "CctvPrivacy1"
+                }
+              ]
+            },
+            "terms-and-conditions": {
+              "components": [
+                {
+                  "key": "LegalContent",
+                  "component": "CctvTerms1"
+                }
+              ]
+            },
+            "cookie-policy": {
+              "components": [
+                {
+                  "key": "LegalContent",
+                  "component": "CctvCookies1"
+                }
+              ]
+            },
+            "sitemap": {
+              "components": [
+                {
+                  "key": "Sitemap",
+                  "component": "CctvSitemap1"
+                }
+              ]
+            },
+            "not-found": {
+              "components": [
+                {
+                  "key": "NotFound",
+                  "component": "CctvNotFound1"
+                }
+              ]
+            }
+          }
+        }
       }
     }
-  },
-  "templateComponents": {
-    "/": [
-      "Hero",
-      "AboutUs",
-      "Services",
-      "BeforeAfter",
-      "Stats",
-      "Process",
-      "Plans",
-      "Projects",
-      "WhyChooseUs",
-      "Testimonials",
-      "Blogs",
-      "Faq",
-      "Cta"
-    ],
-    "/about-us": [
-      "Breadcrumb",
-      "AboutUs",
-      "Stats",
-      "Features",
-      "Certifications",
-      "Timeline",
-      "Team",
-      "Cta"
-    ],
-    "/services": [
-      "Breadcrumb",
-      "Services",
-      "Cta"
-    ],
-    "/services/[slug]": [
-      "Breadcrumb",
-      "ServiceOverview",
-      "RelatedServices",
-      "Cta"
-    ],
-    "/maintenance-plans": [
-      "Breadcrumb",
-      "Plans",
-      "Warranty",
-      "Cta"
-    ],
-    "/how-it-works": [
-      "Breadcrumb",
-      "Process",
-      "VisitSteps",
-      "Checklist",
-      "Stats",
-      "Cta"
-    ],
-    "/industries": [
-      "Breadcrumb",
-      "Industries",
-      "Projects",
-      "Testimonials",
-      "Cta"
-    ],
-    "/projects": [
-      "Breadcrumb",
-      "Projects",
-      "Cta"
-    ],
-    "/projects/[slug]": [
-      "Breadcrumb",
-      "ProjectDetail",
-      "Projects",
-      "Cta"
-    ],
-    "/gallery": [
-      "Breadcrumb",
-      "Gallery",
-      "Cta"
-    ],
-    "/team": [
-      "Breadcrumb",
-      "Team"
-    ],
-    "/careers": [
-      "Breadcrumb",
-      "Features",
-      "Openings",
-      "CareerForm"
-    ],
-    "/testimonials": [
-      "Breadcrumb",
-      "Reviews"
-    ],
-    "/faq": [
-      "Breadcrumb",
-      "Faq"
-    ],
-    "/blog": [
-      "Breadcrumb",
-      "BlogGrid",
-      "Newsletter"
-    ],
-    "/blog/[slug]": [
-      "Breadcrumb",
-      "BlogDetail",
-      "Blogs"
-    ],
-    "/contact-us": [
-      "Breadcrumb",
-      "Contact",
-      "Faq"
-    ],
-    "/emergency-repair": [
-      "Breadcrumb",
-      "Features",
-      "Emergency",
-      "Faq",
-      "Cta"
-    ],
-    "/security-audit": [
-      "Breadcrumb",
-      "Audit",
-      "Checklist",
-      "Cta"
-    ],
-    "/brands-we-service": [
-      "Breadcrumb",
-      "Brands",
-      "Stats",
-      "Cta"
-    ],
-    "/remote-monitoring": [
-      "Breadcrumb",
-      "Features",
-      "Monitoring",
-      "Plans",
-      "Cta"
-    ],
-    "/service-areas": [
-      "Breadcrumb",
-      "Areas"
-    ],
-    "/get-a-quote": [
-      "Breadcrumb",
-      "Quote",
-      "Process",
-      "Faq"
-    ],
-    "/support": [
-      "Breadcrumb",
-      "SupportChannels"
-    ],
-    "/warranty": [
-      "Breadcrumb",
-      "Warranty",
-      "Certifications"
-    ],
-    "/privacy-policy": [
-      "Breadcrumb",
-      "LegalContent"
-    ],
-    "/terms-and-conditions": [
-      "Breadcrumb",
-      "LegalContent"
-    ],
-    "/cookie-policy": [
-      "Breadcrumb",
-      "LegalContent"
-    ],
-    "/sitemap": [
-      "Breadcrumb",
-      "Sitemap"
-    ]
   }
 }

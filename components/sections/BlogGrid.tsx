@@ -1,13 +1,17 @@
 "use client";
 
+import type { BlogGridData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import type { BlogGridProps } from "@/types/templates.types";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Icon } from "@/components/ui/Icon";
 import { Pagination } from "@/components/ui/Pagination";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: BlogGridData;
+};
 
 /** Posts on one page under the featured one: two rows of three from 1024px up */
 const PER_PAGE = 6;
@@ -18,7 +22,7 @@ const PER_PAGE = 6;
  * large type, the opening words and "Read article". Then the other posts as cards, three in a row from 1024px up (two on
  * tablets, one on phones), page by page with the page numbers under them.
  */
-export const BlogGrid = ({ data }: BlogGridProps) => {
+export const BlogGrid = ({ data }: Props) => {
   const [page, setPage] = useState(1);
   const top = useRef<HTMLUListElement>(null);
   if (!data) return null;

@@ -1,8 +1,13 @@
+import type { BreadcrumbData, GlobalUIData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { BreadcrumbProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { container, gridOverlay } from "@/components/ui/classes";
+
+type Props = {
+  data?: BreadcrumbData;
+  globalUI: GlobalUIData;
+};
 
 /**
  * The banner at the top of every inner page, like a frame from a camera: the cameras photo across the full width under
@@ -10,7 +15,7 @@ import { container, gridOverlay } from "@/components/ui/classes";
  * in large white letters and, under it, the path ("Home → About Us") with the
  * current page in amber.
  */
-export const Breadcrumb = ({ data, globalUI }: BreadcrumbProps) => {
+export const Breadcrumb = ({ data, globalUI }: Props) => {
   if (!data) return null;
 
   return (
@@ -21,7 +26,7 @@ export const Breadcrumb = ({ data, globalUI }: BreadcrumbProps) => {
       <div className={`${container} relative flex min-h-[16rem] flex-col justify-end pb-10 pt-28 sm:min-h-[18rem] lg:min-h-[40rem] lg:pb-[6rem] lg:pt-[17rem]`}>
         <h1
           data-reveal
-          className="max-w-[40rem] break-words font-display text-[length:clamp(2rem,9vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--color-white)] md:text-[3.2rem] lg:max-w-[90rem] lg:text-[5.6rem]"
+          className="max-w-[44rem] break-words font-display text-[length:clamp(1.65rem,7.2vw,2.65rem)] font-semibold leading-[1.14] tracking-[-0.02em] text-[var(--color-white)] [text-wrap:balance] md:text-[2.85rem] lg:max-w-[90rem] lg:text-[5.6rem] lg:leading-[1.1]"
         >
           {data.title}
         </h1>

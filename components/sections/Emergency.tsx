@@ -1,8 +1,12 @@
+import type { EmergencyData } from "@/types/templates.types";
 import Image from "next/image";
-import type { EmergencyProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, gridOverlay, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: EmergencyData;
+};
 
 /**
  * The 24/7 emergency line, on graphite with the monitor grid. From 1024px up on the left: the heading, a large red call
@@ -10,7 +14,7 @@ import { container, gridOverlay, radius, sectionSpace } from "@/components/ui/cl
  * on a graphite card. On the right the technician photo and a frosted card
  * at its foot with the figure of the average arrival time. Phones and tablets: the words, then the photo.
  */
-export const Emergency = ({ data }: EmergencyProps) => {
+export const Emergency = ({ data }: Props) => {
   if (!data) return null;
 
   return (

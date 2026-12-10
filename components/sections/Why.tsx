@@ -1,8 +1,12 @@
+import type { WhyData } from "@/types/templates.types";
 import Image from "next/image";
-import type { WhyChooseUsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: WhyData;
+};
 
 /**
  * Why us, on white. From 1024px up the heading and the reasons on the left, the photo on the right.
@@ -11,7 +15,7 @@ import { container, radius, sectionSpace } from "@/components/ui/classes";
  * figure (the response time) and its label, and over the upper right a small green "guarantee" chip.
  * Phones and tablets: the heading, the photo, then the reasons (one column on phones).
  */
-export const WhyChooseUs = ({ data }: WhyChooseUsProps) => {
+export const Why = ({ data }: Props) => {
   if (!data) return null;
 
   return (

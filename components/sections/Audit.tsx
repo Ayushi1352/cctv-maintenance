@@ -1,9 +1,13 @@
+import type { AuditData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { AuditProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: AuditData;
+};
 
 /** The colour of a score: green when healthy, amber when it needs work, red when at risk */
 const scoreColour = (score: number) => (score >= 80 ? "bg-[var(--color-ok)]" : score >= 55 ? "bg-[var(--color-brand)]" : "bg-[var(--color-rec)]");
@@ -14,7 +18,7 @@ const scoreColour = (score: number) => (score >= 80 ? "bg-[var(--color-ok)]" : s
  * on a graphite circle over it, then each area of the system with its score and a bar (green, amber or red), and a
  * legend line. Phones and tablets: the words, then the report.
  */
-export const Audit = ({ data }: AuditProps) => {
+export const Audit = ({ data }: Props) => {
   if (!data) return null;
   const overall = Math.round(data.report.items.reduce((sum, item) => sum + item.score, 0) / data.report.items.length);
 

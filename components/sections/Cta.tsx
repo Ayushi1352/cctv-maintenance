@@ -1,17 +1,22 @@
+import type { CtaData, SectionTone } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { CtaProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { introSize, titleSize } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, outlineButtonClass, radius, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: CtaData;
+  tone?: SectionTone;
+};
 
 /**
  * A large graphite banner on the light page. From 1024px up the words on the left (label, title with the highlight in
  * amber, text, the amber and outlined buttons, and the phone line with a ringing icon) and the cameras photo on the
  * right, fading into the graphite. Phones and tablets: the photo on top, then the words.
  */
-export const Cta = ({ data, tone = "main" }: CtaProps) => {
+export const Cta = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (

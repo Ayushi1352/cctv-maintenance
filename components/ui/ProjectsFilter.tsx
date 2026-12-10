@@ -1,11 +1,19 @@
 "use client";
 
-import type { ProjectsFilterProps } from "@/types/templates.types";
+import type { OptionItem, PaginationData, ProjectItem } from "@/types/templates.types";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { Pagination } from "@/components/ui/Pagination";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { useRef } from "react";
 import { usePagedFilter } from "@/components/ui/usePagedFilter";
+
+type Props = {
+  items: ProjectItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+};
 
 /** Cards on one page of the projects page: two rows of four from 1024px up */
 const PER_PAGE = 8;
@@ -15,7 +23,7 @@ const PER_PAGE = 8;
  * `category`. Four columns from 1024px up, two on tablets, one on phones. With `pagination` the cards come `PER_PAGE`
  * at a time with the page numbers under them.
  */
-export const ProjectsFilter = ({ items, filters, filterLabel, detailsText, pagination }: ProjectsFilterProps) => {
+export const ProjectsFilter = ({ items, filters, filterLabel, detailsText, pagination }: Props) => {
   const top = useRef<HTMLDivElement>(null);
   const list = usePagedFilter(items, filters[0]?.id ?? "", (item, active) => item.category === active, top, pagination ? PER_PAGE : undefined);
 

@@ -1,5 +1,4 @@
 import type { IconType } from "react-icons";
-import type { IconProps } from "@/types/templates.types";
 import {
   PiAperture,
   PiArrowLeftBold,
@@ -81,6 +80,11 @@ import {
   PiXLogo,
   PiYoutubeLogo,
 } from "react-icons/pi";
+
+type Props = {
+  name: string;
+  className?: string;
+};
 
 /** Every icon the site uses, by the name templates.json and the components give it (Phosphor icons) */
 const icons: Record<string, IconType> = {
@@ -166,7 +170,7 @@ const icons: Record<string, IconType> = {
 };
 
 /** An icon by name; an unknown name shows a check mark rather than nothing. Decorative: hidden from screen readers. */
-export const Icon = ({ name, className }: IconProps) => {
+export const Icon = ({ name, className }: Props) => {
   const Component = icons[name] ?? PiCheckBold;
   return <Component className={className} aria-hidden="true" />;
 };

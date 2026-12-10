@@ -1,9 +1,17 @@
+import type { ServiceItem, ServiceOverviewData } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceOverviewProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ServiceOverviewData;
+  /** the service the page is about: its photo and icon */
+  service?: ServiceItem;
+  /** every service, for the sidebar's list */
+  services?: ServiceItem[];
+};
 
 /**
  * The top of a service's page, on white. From 1024px up the main column on the left: the service's photo (16:9) with
@@ -12,7 +20,7 @@ import { buttonArrow, buttonClass, buttonSize, container, radius, sectionSpace }
  * service as a list of links (the one shown in amber) and a graphite help card with the phone number and a button.
  * Phones and tablets: the main column, then the sidebar.
  */
-export const ServiceOverview = ({ data, service, services = [] }: ServiceOverviewProps) => {
+export const ServiceOverview = ({ data, service, services = [] }: Props) => {
   if (!data || !service) return null;
 
   return (

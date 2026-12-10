@@ -1,15 +1,19 @@
-import type { SupportChannelsProps } from "@/types/templates.types";
+import type { SupportChannelsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
+
+type Props = {
+  data?: SupportChannelsData;
+};
 
 /**
  * Ways to get support, on white: the heading centred, then one card per channel (four in a row from 1024px up, two on
  * tablets, one on phones). Each card is a link: an amber icon ring, the channel, a line about it, and the action in
  * bold with an arrow. On hover the card turns graphite and its ring fills amber.
  */
-export const SupportChannels = ({ data }: SupportChannelsProps) => {
+export const SupportChannels = ({ data }: Props) => {
   if (!data) return null;
 
   return (

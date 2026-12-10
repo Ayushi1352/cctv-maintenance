@@ -1,7 +1,7 @@
 "use client";
 
+import type { CompanyData, QuoteData } from "@/types/templates.types";
 import { useId } from "react";
-import type { QuoteProps } from "@/types/templates.types";
 import { FormField } from "@/components/ui/FormField";
 import { FormSuccess } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
@@ -10,12 +10,17 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { container, radius } from "@/components/ui/classes";
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
+type Props = {
+  data?: QuoteData;
+  company?: CompanyData;
+};
+
 /**
  * Quote request section, matching the Contact page layout: two equal half-width cards side by side from 1024px up.
  * On the left, a graphite card with its own heading, the quick steps and a direct phone link. On the right, a compact
  * white card with the heading and the simple quote request form.
  */
-export const Quote = ({ data, company }: QuoteProps) => {
+export const Quote = ({ data, company }: Props) => {
   const id = useId();
   const form = useFormSubmit();
   if (!data) return null;

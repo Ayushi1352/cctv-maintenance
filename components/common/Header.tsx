@@ -1,13 +1,18 @@
 "use client";
 
+import type { CompanyData, HeaderData } from "@/types/templates.types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { HeaderProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { buttonArrow, buttonClass } from "@/components/ui/classes";
 import { isCurrent } from "@/components/ui/links";
+
+type Props = {
+  data?: HeaderData;
+  company: CompanyData;
+};
 
 /**
  * Fixed over the top of every page, graphite. From 1024px up a slim darker bar runs above it with the phone, the e-mail,
@@ -16,7 +21,7 @@ import { isCurrent } from "@/components/ui/links";
  * with an amber dot under it) and the amber button on the right.
  * Phones and tablets get a round menu button that slides in a graphite drawer from the right: the main links, the button and the emergency line at its foot.
  */
-export const Header = ({ data, company }: HeaderProps) => {
+export const Header = ({ data, company }: Props) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -82,7 +87,7 @@ export const Header = ({ data, company }: HeaderProps) => {
 
       <div
         className={`relative flex items-center gap-4 border-b border-[var(--color-ink-line)] px-4 transition-[height,background-color,box-shadow] duration-300 sm:px-6 md:px-10 lg:gap-[3rem] lg:border-b-[0.0625rem] lg:px-[6rem] ${
-          scrolled ? "h-16 bg-[rgba(14,19,26,0.92)] shadow-[0_0.8rem_2.4rem_rgba(0,0,0,0.25)] backdrop-blur-md lg:h-[7rem]" : "h-[4.5rem] bg-[var(--color-ink)] lg:h-[8.2rem]"
+          scrolled ? "h-16 bg-[var(--color-ink-92)] shadow-[0_0.8rem_2.4rem_var(--color-black-25)] backdrop-blur-md lg:h-[7rem]" : "h-[4.5rem] bg-[var(--color-ink)] lg:h-[8.2rem]"
         }`}
       >
         <Link href={data.logoUrl} onClick={close} aria-label={data.homeLabel} className="shrink-0 transition-opacity duration-300 hover:opacity-85">

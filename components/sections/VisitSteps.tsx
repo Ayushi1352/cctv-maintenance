@@ -1,15 +1,20 @@
+import type { VisitStepsData, SectionTone } from "@/types/templates.types";
 import Image from "next/image";
-import type { VisitStepsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, radius, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: VisitStepsData;
+  tone?: SectionTone;
+};
 
 /**
  * A visit hour by hour. From 1024px up the photo (portrait) stays in view on
  * the left while the steps run down the right: the time on an amber chip, a graphite icon ring on a thin vertical line,
  * the title and the text. Phones and tablets: the heading, the photo (landscape), then the steps.
  */
-export const VisitSteps = ({ data, tone = "main" }: VisitStepsProps) => {
+export const VisitSteps = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (

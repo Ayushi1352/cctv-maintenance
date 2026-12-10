@@ -1,15 +1,20 @@
+import type { BlogItem } from "@/types/templates.types";
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogCardProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { radius } from "@/components/ui/classes";
+
+type Props = {
+  item: BlogItem;
+  readMoreText: string;
+};
 
 /**
  * A post as a card: the photo (3:2) with the date on an amber tag at its lower left, then the category and the reading
  * time, the title (two lines at most), the opening words and "Read article" with an arrow. On hover the photo zooms in and
  * the title turns deep amber. The whole card is one link.
  */
-export const BlogCard = ({ item, readMoreText }: BlogCardProps) => (
+export const BlogCard = ({ item, readMoreText }: Props) => (
   <Link
     href={item.url}
     className={`group flex h-full min-w-0 flex-col overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--color-border-strong)] hover:shadow-[0_1.4rem_3rem_var(--color-shadow-soft)] lg:border-[0.0625rem] ${radius}`}

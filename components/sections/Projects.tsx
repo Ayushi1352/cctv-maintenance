@@ -1,10 +1,15 @@
+import type { ProjectsData, SectionTone } from "@/types/templates.types";
 import Link from "next/link";
-import type { ProjectsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ProjectsFilter } from "@/components/ui/ProjectsFilter";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, container, lightOutlineButtonClass, sectionSpace, toneClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: ProjectsData;
+  tone?: SectionTone;
+};
 
 /** how many projects the home page and the project page's "more projects" row show */
 const ROW_COUNT = 4;
@@ -14,7 +19,7 @@ const ROW_COUNT = 4;
  * project cards in a row from 1024px up (two on tablets, one on phones).
  * The projects page passes filters: pills over the whole grid, page by page (see ProjectsFilter).
  */
-export const Projects = ({ data, tone = "main" }: ProjectsProps) => {
+export const Projects = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (
