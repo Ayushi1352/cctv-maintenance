@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { introSize, titleSize } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, outlineButtonClass, radius, toneClass } from "@/components/ui/classes";
+import { buttonArrow, buttonClass, buttonSize, container, gridOverlay, outlineButtonClass, radius, sectionSpace, toneClass } from "@/components/ui/classes";
 
 type Props = {
   data?: CtaData;
@@ -20,7 +20,7 @@ export const Cta = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
 
   return (
-    <section className={`${toneClass(tone)} py-8 lg:py-[var(--section-gap)]`}>
+    <section className={`${toneClass(tone)} ${sectionSpace}`}>
       <div className={container}>
         <div data-reveal className={`relative isolate grid overflow-hidden bg-[var(--color-ink)] lg:grid-cols-[1.15fr_1fr] ${radius}`}>
           <span aria-hidden="true" className={`absolute inset-0 -z-10 ${gridOverlay}`} />

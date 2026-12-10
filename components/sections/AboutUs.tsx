@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize, container, radius, scrollMargin } from "@/components/ui/classes";
+import { buttonArrow, buttonClass, buttonSize, container, radius, scrollMargin, sectionSpace } from "@/components/ui/classes";
 
 type Props = {
   data?: AboutUsData;
@@ -22,7 +22,7 @@ export const AboutUs = ({ data, showButton = true }: Props) => {
   if (!data) return null;
 
   return (
-    <section id={data.id} className={`bg-[var(--color-bg-main)] py-10 lg:py-[3.6rem] ${scrollMargin}`}>
+    <section id={data.id} className={`bg-[var(--color-bg-main)] ${sectionSpace} ${scrollMargin}`}>
       <div className={`${container} grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-[6rem]`}>
         <div data-reveal className="relative mx-auto w-full max-w-[34rem] pb-10 pr-8 sm:max-w-[40rem] lg:max-w-none lg:pb-[4.5rem] lg:pr-[7.5rem]">
           <div className={`relative aspect-[5/4.2] overflow-hidden ${radius}`}>

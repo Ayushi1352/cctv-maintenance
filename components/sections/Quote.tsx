@@ -7,7 +7,7 @@ import { FormSuccess } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import { container, radius } from "@/components/ui/classes";
+import { container, radius, sectionSpace } from "@/components/ui/classes";
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
 type Props = {
@@ -29,7 +29,7 @@ export const Quote = ({ data, company }: Props) => {
   const phone = company?.contactItems.find((item) => item.id === "phone");
 
   return (
-    <section className="bg-[var(--color-bg-tint)] py-6 lg:py-[2.4rem]">
+    <section className={`bg-[var(--color-bg-tint)] ${sectionSpace}`}>
       <div className={container}>
         <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-[2.8rem]">
           <aside data-reveal className={`flex h-full min-w-0 flex-col bg-[var(--color-ink)] p-5 text-[var(--color-chalk)] sm:p-6 lg:p-[2.4rem] ${radius}`}>

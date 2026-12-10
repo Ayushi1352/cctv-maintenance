@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
-import { container, gridOverlay, radius } from "@/components/ui/classes";
+import { container, gridOverlay, radius, sectionSpace } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
 
 type Props = {
@@ -29,7 +29,7 @@ export const Testimonials = ({ data }: Props) => {
   const item = data.items[index];
 
   return (
-    <section className={`relative isolate overflow-hidden bg-[var(--color-ink)] py-10 lg:py-[3.6rem]`}>
+    <section className={`relative isolate overflow-hidden bg-[var(--color-ink)] ${sectionSpace}`}>
       <span aria-hidden="true" className={`absolute inset-0 -z-10 ${gridOverlay} [mask-image:linear-gradient(90deg,black,transparent_70%)]`} />
       <div className={`${container} grid gap-8 lg:grid-cols-[1fr_1.45fr] lg:items-center lg:gap-[7rem]`}>
         <div className="min-w-0">
